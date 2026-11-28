@@ -5,7 +5,6 @@ import com.qualcomm.robotcore.hardware.DigitalChannel;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.VoltageSensor;
 
-import org.firstinspires.ftc.robotcore.external.hardware.camera.WebcamName;
 import org.firstinspires.ftc.teamcode.subsystems.Camera;
 import org.firstinspires.ftc.teamcode.subsystems.Chassis;
 import org.firstinspires.ftc.teamcode.subsystems.DeployableRamp;
@@ -25,9 +24,9 @@ public class RobotBase {
     public Intake intakeSubsystem;
     public Launcher launcherSubsystem;
     public Turret turretSubsystem;
-    public TransferBlocker tranferBlockersubsystem;
+    public TransferBlocker transferBlockerSubsystem;
     public List<VoltageSensor> voltageSensor;
-    public VoltageSensor controlHubVoltageSensor;
+    public VoltageSensor expansionHubVoltageSensor;
 
     public Camera cameraSubsystem;
 
@@ -37,7 +36,7 @@ public class RobotBase {
     public RobotBase(HardwareMap hwMap){
         voltageSensor = hwMap.getAll(VoltageSensor.class);
 
-        controlHubVoltageSensor = voltageSensor.get(0);
+        expansionHubVoltageSensor = hwMap.get(VoltageSensor.class, "Expansion Hub 2");
         chassisSubsystem = new Chassis(
                 hwMap.dcMotor.get("leftFront"),
                 hwMap.dcMotor.get("rightFront"),
@@ -54,13 +53,13 @@ public class RobotBase {
         );
         launcherSubsystem = new Launcher(
                 hwMap.get(DcMotorEx.class, "launcher1"),
-                controlHubVoltageSensor
+                expansionHubVoltageSensor
         );
         turretSubsystem = new Turret(
                 hwMap.servo.get("turret1"),
                 hwMap.servo.get("turret2")
         );
-        tranferBlockersubsystem = new TransferBlocker(
+        transferBlockerSubsystem = new TransferBlocker(
                 hwMap.servo.get("Tblocker")
         );
 

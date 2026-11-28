@@ -4,6 +4,7 @@ import com.pedropathing.follower.Follower;
 import com.pedropathing.math.Pose;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
+import org.firstinspires.ftc.teamcode.base.DataStorage;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 import org.screamrobotics.SuperSCREAMLib.command.CommandBase;
 import org.screamrobotics.SuperSCREAMLib.gamepad.GamepadEx;
@@ -21,13 +22,13 @@ public class ResetPoseCommand extends CommandBase {
     @Override
     public void initialize(){
 
-        Pose startPose = new Pose(6.8, 134.3, 0);
-        follower.hold(startPose);
-        follower.setPose(startPose);
+
+        follower.hold(DataStorage.position);
+        follower.setPose(DataStorage.position);
         follower = Constants.create(hwMap);
 
-        follower.setPose(startPose);
-        follower.hold(startPose);
+        follower.setPose(DataStorage.position);
+        follower.hold(DataStorage.position);
 
         controller.gamepad.rumble(800);
     }

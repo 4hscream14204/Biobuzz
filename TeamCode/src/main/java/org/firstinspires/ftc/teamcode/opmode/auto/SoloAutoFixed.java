@@ -16,8 +16,6 @@ import com.skeletonarmy.marrow.zones.PolygonZone;
 import org.firstinspires.ftc.teamcode.base.DataStorage;
 import org.firstinspires.ftc.teamcode.base.RobotBase;
 import org.firstinspires.ftc.teamcode.base.ZoneControl;
-import org.firstinspires.ftc.teamcode.commands.LaunchCommand;
-import org.firstinspires.ftc.teamcode.commands.TransferBlockerCommand;
 import org.firstinspires.ftc.teamcode.commands.TransferCommand;
 import org.firstinspires.ftc.teamcode.commands.TurretDynamicVelocityCommand;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
@@ -28,7 +26,6 @@ import org.screamrobotics.SuperSCREAMLib.command.FollowPathCommand;
 import org.screamrobotics.SuperSCREAMLib.command.InstantCommand;
 import org.screamrobotics.SuperSCREAMLib.command.SequentialCommandGroup;
 import org.screamrobotics.SuperSCREAMLib.command.WaitCommand;
-import org.screamrobotics.SuperSCREAMLib.command.WaitUntilCommand;
 
 import java.util.List;
 
@@ -95,7 +92,7 @@ public class SoloAutoFixed extends OpMode {
 
         robotBase = new RobotBase(hardwareMap);
         zoneControl = new ZoneControl(robotZone, follower);
-        robotBase.tranferBlockersubsystem.setPosition(TransferBlocker.TransferBlockerPosition.STOP);
+        robotBase.transferBlockerSubsystem.setPosition(TransferBlocker.TransferBlockerPosition.STOP);
         robotBase.deployableRampSubsystem.setPosition(DeployableRamp.DeployableRampPosition.AWAY);
 
         commandGroup = new SequentialCommandGroup(
@@ -113,7 +110,7 @@ public class SoloAutoFixed extends OpMode {
                 new TransferCommand(robotBase),
                 //new InstantCommand(() -> robotBase.intakeSubsystem.setPower(0.5)),
                 new FollowPathCommand(follower, pathFlower1),
-                new InstantCommand(()->robotBase.tranferBlockersubsystem.setPosition(TransferBlocker.TransferBlockerPosition.RELEASE)),
+                new InstantCommand(()->robotBase.transferBlockerSubsystem.setPosition(TransferBlocker.TransferBlockerPosition.RELEASE)),
                 new InstantCommand(() -> robotBase.deployableRampSubsystem.deploy()),
                 new InstantCommand(() -> robotBase.intakeSubsystem.setPower(-0.4)),
                 new FollowPathCommand(follower,path4),

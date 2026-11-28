@@ -1,5 +1,10 @@
 package org.firstinspires.ftc.teamcode.base;
 
+import static org.firstinspires.ftc.teamcode.commands.TurretDynamicVelocityCommand.cellPoseAudienceLeft;
+import static org.firstinspires.ftc.teamcode.commands.TurretDynamicVelocityCommand.cellPoseAudienceRight;
+import static org.firstinspires.ftc.teamcode.commands.TurretDynamicVelocityCommand.cellPoseScoringLeft;
+import static org.firstinspires.ftc.teamcode.commands.TurretDynamicVelocityCommand.cellPoseScoringRight;
+
 import com.pedropathing.follower.Follower;
 import com.pedropathing.math.Pose;
 import com.skeletonarmy.marrow.zones.Point;
@@ -83,6 +88,20 @@ public class ZoneControl {
         return Cell.NOZONE;
     }
 
+    public Pose getCellPose(){
+        if(getCell() == ZoneControl.Cell.REDAUDIENCELEFT){
+            return cellPoseAudienceLeft;
+        }
+        else if(getCell() == ZoneControl.Cell.REDAUDIENCERIGHT){
+            return cellPoseAudienceRight;
+        }
+        else if(getCell() == ZoneControl.Cell.REDSCORINGLEFT){
+            return cellPoseScoringLeft;
+        }
+        else{
+            return cellPoseScoringRight;
+        }
+    }
     public void updateRobotZone(){
         robotZone.setPosition(follower.pose().x(), follower.pose().y());
         robotZone.setRotation(follower.pose().heading());

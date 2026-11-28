@@ -45,8 +45,9 @@ public class Launcher{
 
     double currentVelocity;
 
-    public static double feedforwardIntercept = 0.12339035;
+    public static double feedforwardIntercept = 0.87484135;
     public static double bangThreshold = 30;
+    public static double feedforwardSlope = 0.00434553;
 
     public Launcher(DcMotorEx m_Launcher, VoltageSensor m_voltageSensor){
         launcherMotor = m_Launcher;
@@ -60,17 +61,21 @@ public class Launcher{
         }
     }
 
-    public double calculatePower(double targetVelocity){
+    public double calculatePower(double m_targetVelocity){
         currentVelocity = getVelocity();
-        if((targetVelocity - currentVelocity) >= bangThreshold){
+        //BANG
+        if((m_targetVelocity - currentVelocity) >= bangThreshold){
             power = 1;
             return power;
         }
+        //FEEDFORWARD
         voltage = voltageSensor.getVoltage();
-        adjustedVelocity = (targetVelocity / (voltage / 12));
-        power = ((0.00031558 * adjustedVelocity) + feedforwardIntercept);
-        error = targetVelocity - currentVelocity;
+        double vout = ((feedforwardSlope * m_targetVelocity) + feedforwardIntercept);
+        power = vout/voltage;
+        //PROPORTIONAL
+        error = m_targetVelocity - currentVelocity;
         power += (proportional * error);
+        //check don't send higher than one
         if(power > 1){
             power = 1;
         }
@@ -117,7 +122,7 @@ public class Launcher{
 
     public double getLaunchVelocity(double m_Distance){
         //return ((7.6943 * m_Distance) + 986.63);
-        return ((5.8621 * m_Distance) + 1210);
+        return ((4.3026 * m_Distance) + 1294.7);
     }
 
     public boolean isAtSpeed(){
