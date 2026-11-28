@@ -27,9 +27,9 @@ public class ZoneControl {
 
     PolygonZone scoringSide = new PolygonZone(
             new Point(0, 150),
-            new Point(48, 150),
-            new Point(48, 72),
-            new Point(0, 72)
+            new Point(144, 150),
+            new Point(144, 71),
+            new Point(0, 71)
     );
 
    /* PolygonZone scoringSideRight = new PolygonZone(
@@ -41,9 +41,9 @@ public class ZoneControl {
 
     PolygonZone audienceSide = new PolygonZone(
             new Point(0, 0),
-            new Point(0, 72),
-            new Point(48, 72),
-            new Point(48, 0)
+            new Point(0, 71),
+            new Point(144, 71),
+            new Point(144, 0)
     );
 
     /*PolygonZone audienceSideRight = new PolygonZone(
@@ -75,10 +75,9 @@ public class ZoneControl {
         if(getCell() == ZoneControl.Cell.AUDIENCE){
             return CellPosition.AUDIENCE.pose;
         }
-        else if(getCell() == ZoneControl.Cell.SCORING){
+        else {
             return CellPosition.SCORING.pose;
         }
-        else return new Pose(72, 72);
     }
     public void updateRobotZone(){
         robotZone.setPosition(follower.pose().x(), follower.pose().y());

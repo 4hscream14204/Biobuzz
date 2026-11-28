@@ -23,18 +23,7 @@ public class TurretControlCommand extends CommandBase {
 
     @Override
     public void execute(){
-        if(zoneControl.getCell() == ZoneControl.Cell.AUDIENCE){
-            targetPose = cellPoseAudience;
-        }
-        else if(zoneControl.getCell() == ZoneControl.Cell.SCORING){
-            targetPose = cellPoseScoring;
-        }
-        else if(zoneControl.getCell() == ZoneControl.Cell.REDSCORINGRIGHT){
-            targetPose = cellPoseAudience;
-        }
-        else{
-            targetPose = cellPoseAudience;
-        }
+        targetPose = zoneControl.getPosePosition();
 
         robotBase.turretSubsystem.setPositionDeg(robotBase.turretSubsystem.getTurretAngle(follower, targetPose));
     }
