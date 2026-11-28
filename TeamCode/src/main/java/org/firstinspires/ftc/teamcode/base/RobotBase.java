@@ -27,7 +27,7 @@ public class RobotBase {
     public Turret turretSubsystem;
     public TransferBlocker tranferBlockersubsystem;
     public List<VoltageSensor> voltageSensor;
-    public VoltageSensor controlHubVoltageSensor;
+    public VoltageSensor expansionHubVoltageSensor;
 
     public Camera cameraSubsystem;
 
@@ -37,7 +37,7 @@ public class RobotBase {
     public RobotBase(HardwareMap hwMap){
         voltageSensor = hwMap.getAll(VoltageSensor.class);
 
-        controlHubVoltageSensor = voltageSensor.get(0);
+        expansionHubVoltageSensor = voltageSensor.get(1);
         chassisSubsystem = new Chassis(
                 hwMap.dcMotor.get("leftFront"),
                 hwMap.dcMotor.get("rightFront"),
@@ -54,7 +54,7 @@ public class RobotBase {
         );
         launcherSubsystem = new Launcher(
                 hwMap.get(DcMotorEx.class, "launcher1"),
-                controlHubVoltageSensor
+                expansionHubVoltageSensor
         );
         turretSubsystem = new Turret(
                 hwMap.servo.get("turret1"),
