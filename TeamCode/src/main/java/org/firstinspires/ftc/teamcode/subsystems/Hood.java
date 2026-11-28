@@ -4,10 +4,11 @@ import com.qualcomm.robotcore.hardware.Servo;
 
 public class Hood {
     Servo hoodServo;
+    public double position;
 
     public enum HoodPosition {
-        MAX(0.5277),
-        MIN(0.0277);
+        MAX(0.55),
+        MIN(0.0);
         //Numbers go here
         private final double value;
         HoodPosition(double m_value) {
@@ -23,20 +24,19 @@ public class Hood {
         hoodServo.setPosition(hoodPosition.value);
     }
 
-    public void setPosition(double position){
+    public void setPosition(double m_position){
+        position = m_position;
+        if (position > HoodPosition.MAX.value) {
+            position = HoodPosition.MAX.value;
+        } else if (position < HoodPosition.MIN.value) {
+            position = HoodPosition.MIN.value;
+        }
         hoodServo.setPosition(position);
     }
 
-    public void autoSetPosition(double m_distance){
-        double distance = (0.011 * m_distance) - 0.5403;
-        if(distance > HoodPosition.MIN.value && distance < HoodPosition.MAX.value){
-            hoodServo.setPosition(distance);
-        }
-        else if(distance > HoodPosition.MAX.value){
-            hoodServo.setPosition(HoodPosition.MAX.value);
-        }
-        else if(distance < HoodPosition.MIN.value){
-            hoodServo.setPosition(HoodPosition.MIN.value);
-        }
+    public void autoSetPosition(double m_distance) {
+        double tempPosition = (-0.009303 * m_distance) + 0.53792;
+
+        setPosition(tempPosition);
     }
 }
