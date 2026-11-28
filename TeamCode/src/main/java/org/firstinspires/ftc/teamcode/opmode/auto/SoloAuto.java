@@ -82,7 +82,7 @@ public class SoloAuto extends OpMode {
 
         robotBase = new RobotBase(hardwareMap);
         zoneControl = new ZoneControl(robotZone, follower);
-        robotBase.tranferBlockersubsystem.setPosition(TransferBlocker.TransferBlockerPosition.STOP);
+        robotBase.transferBlockerSubsystem.setPosition(TransferBlocker.TransferBlockerPosition.STOP);
         robotBase.deployableRampSubsystem.setPosition(DeployableRamp.DeployableRampPosition.AWAY);
 
         commandGroup = new SequentialCommandGroup(

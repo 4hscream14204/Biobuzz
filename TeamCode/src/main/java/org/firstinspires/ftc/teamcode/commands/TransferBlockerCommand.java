@@ -15,6 +15,6 @@ public class TransferBlockerCommand extends CommandBase {
 
     @Override
     public void initialize(){
-        robotBase.tranferBlockersubsystem.setPosition(position.value);
+        robotBase.transferBlockerSubsystem.setPosition(position.value);
     }
 }

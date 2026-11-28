@@ -1,7 +1,5 @@
 package org.firstinspires.ftc.teamcode.commands;
 
-import com.pedropathing.follower.Follower;
-
 import org.firstinspires.ftc.teamcode.base.RobotBase;
 import org.firstinspires.ftc.teamcode.subsystems.TransferBlocker;
 import org.screamrobotics.SuperSCREAMLib.command.InstantCommand;
@@ -15,12 +13,12 @@ public class TransferCommand extends SequentialCommandGroup {
         robotBase = m_robotBase;
 
         addCommands(
-                new InstantCommand(() -> robotBase.tranferBlockersubsystem.setPosition(TransferBlocker.TransferBlockerPosition.RELEASE)),
+                new InstantCommand(() -> robotBase.transferBlockerSubsystem.setPosition(TransferBlocker.TransferBlockerPosition.RELEASE)),
                 new WaitCommand(100),
                 new InstantCommand(() -> robotBase.intakeSubsystem.setPower(-0.6)),
                 new WaitCommand(1000),
                 new ParallelCommandGroup(
-                        new InstantCommand(()->robotBase.tranferBlockersubsystem.setPosition(TransferBlocker.TransferBlockerPosition.STOP)),
+                        new InstantCommand(()->robotBase.transferBlockerSubsystem.setPosition(TransferBlocker.TransferBlockerPosition.STOP)),
                         new InstantCommand(()->robotBase.intakeSubsystem.setPower(0)))
         );
 
