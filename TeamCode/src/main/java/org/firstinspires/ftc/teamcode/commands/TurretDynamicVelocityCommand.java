@@ -25,7 +25,7 @@ public class TurretDynamicVelocityCommand extends CommandBase {
     public static Pose cellPoseScoringRight = ZoneControl.CellPosition.SCORINGRIGHT.pose;
     public static Pose cellPoseAudienceLeft = ZoneControl.CellPosition.AUDIENCELEFT.pose;
     public static Pose cellPoseAudienceRight = ZoneControl.CellPosition.AUDIENCERIGHT.pose;
-    public static final Pose launchPose = new Pose(56, 70);
+    public static final Pose launchPose = new Pose(54, 86.5);
 
     public TurretDynamicVelocityCommand(ZoneControl m_zoneControl, RobotBase m_robotBase, Follower m_follower){
         zoneControl = m_zoneControl;
@@ -71,7 +71,7 @@ public class TurretDynamicVelocityCommand extends CommandBase {
             targetTurretPose = cellPoseScoringRight;
         }
 
-        robotBase.turretSubsystem.setPositionDeg(robotBase.turretSubsystem.getTurretAngle(follower, targetTurretPose));
+        robotBase.turretSubsystem.setPositionDeg(robotBase.turretSubsystem.getTurretAngle(follower, launchPose));
         //robotBase.launcherSubsystem.setVelocity(velocity);
         //robotBase.hoodSubsystem.setPosition(0.1889);
         robotBase.launcherSubsystem.setLaunchVelocity(follower.pose().distance(launchPose));
