@@ -61,11 +61,11 @@ public class Turret {
         if(degreeModulus < 0){
             degreeModulus += 360;
         }
-        if(degreeModulus < 45){
-            degreeModulus = 45;
+        if(degreeModulus < 40){
+            degreeModulus = 40;
         }
-        if(degreeModulus > 315){
-            degreeModulus = 315;
+        if(degreeModulus > 320){
+            degreeModulus = 320;
         }
         //return ((0.002933 * degreeModulus) - 0.07);
         return ((0.00308642 * degreeModulus) - 0.05555556);
