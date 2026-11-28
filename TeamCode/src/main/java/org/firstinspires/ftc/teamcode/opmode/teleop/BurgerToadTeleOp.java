@@ -3,30 +3,24 @@ package org.firstinspires.ftc.teamcode.opmode.teleop;
 import com.bylazar.configurables.annotations.Configurable;
 import com.bylazar.telemetry.PanelsTelemetry;
 import com.pedropathing.api.PoseFactory;
-import com.pedropathing.drivetrain.DrivePowers;
 import com.pedropathing.follower.Follower;
-import com.pedropathing.follower.ManualDrive;
 import com.pedropathing.math.Pose;
 import com.qualcomm.hardware.digitalchickenlabs.OctoQuad;
 import com.qualcomm.hardware.lynx.LynxModule;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.util.ElapsedTime;
-import com.skeletonarmy.marrow.LynxUtil;
 import com.skeletonarmy.marrow.zones.PolygonZone;
 
 import org.firstinspires.ftc.teamcode.base.DataStorage;
 import org.firstinspires.ftc.teamcode.base.RobotBase;
 import org.firstinspires.ftc.teamcode.base.ZoneControl;
 import org.firstinspires.ftc.teamcode.commands.ResetPoseCommand;
-import org.firstinspires.ftc.teamcode.commands.TransferBlockerCommand;
 import org.firstinspires.ftc.teamcode.commands.TransferCommand;
 import org.firstinspires.ftc.teamcode.commands.TurretDynamicVelocityCommand;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 import org.firstinspires.ftc.teamcode.subsystems.DeployableRamp;
-import org.firstinspires.ftc.teamcode.subsystems.Hood;
 import org.firstinspires.ftc.teamcode.subsystems.TransferBlocker;
-import org.firstinspires.ftc.teamcode.subsystems.Turret;
 import org.screamrobotics.SuperSCREAMLib.command.CommandScheduler;
 import org.screamrobotics.SuperSCREAMLib.command.InstantCommand;
 import org.screamrobotics.SuperSCREAMLib.command.button.Trigger;
@@ -138,7 +132,6 @@ public class BurgerToadTeleOp extends OpMode {
     @Override
     public void start() {
         timer.reset();
-        follower.setPose(DataStorage.position);
         follower.update();
         zoneControl.updateRobotZone();
         robotBase.deployableRampSubsystem.deployableRampServo1.setPosition(DeployableRamp.DeployableRampPosition.AWAY.value);
@@ -157,13 +150,15 @@ public class BurgerToadTeleOp extends OpMode {
 
         zoneControl.updateRobotZone();
 
-        DrivePowers powers = ManualDrive.fieldCentric(
+        robotBase.chassisSubsystem.driveAndHold(gamepad1, follower, timer);
+
+        /*DrivePowers powers = ManualDrive.fieldCentric(
                 (-gamepad1.left_stick_y * Math.abs(gamepad1.left_stick_y)),
                 (-gamepad1.left_stick_x * Math.abs(gamepad1.left_stick_x)),
-                (-gamepad1.right_stick_x * 0.75),
+                (-gamepad1.right_stick_x * Math.abs(gamepad1.right_stick_x)),
                 follower.pose().heading()
         );
-        ManualDrive.driveOrHold(follower, powers);
+        ManualDrive.driveOrHold(follower, powers);*/
 
         loopTime = timer.milliseconds() - previousLoop;
         previousLoop = timer.milliseconds();

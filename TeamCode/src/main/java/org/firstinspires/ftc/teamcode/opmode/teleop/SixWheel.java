@@ -60,7 +60,7 @@ public class SixWheel extends OpMode {
                 .whenPressed(()->CommandScheduler.getInstance().schedule(new InstantCommand(()->chassis.backRightMotor.setPower(0.5))));
 
         gamepadEx.getGamepadButton(GamepadKeys.Button.RIGHT_BUMPER)
-                .whenPressed(()->CommandScheduler.getInstance().schedule(new InstantCommand(()-> chassis.drive(0, 0, 0, false))));
+                .whenPressed(()->CommandScheduler.getInstance().schedule(new InstantCommand(()-> chassis.oldDrive(0, 0, 0, false))));
 
         new Trigger(()->distanceSensorSubsystem.hasFourPollen())
                 .whenActive(()->gamepadEx.gamepad.rumble(1000));

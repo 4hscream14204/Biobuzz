@@ -1,13 +1,16 @@
 package org.firstinspires.ftc.teamcode.subsystems;
 
-import com.pedropathing.math.Pose;
+import com.pedropathing.drivetrain.DrivePowers;
+import com.pedropathing.follower.Follower;
+import com.pedropathing.follower.ManualDrive;
 import com.qualcomm.hardware.gobilda.GoBildaPinpointDriver;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
+import com.qualcomm.robotcore.hardware.Gamepad;
+import com.qualcomm.robotcore.util.ElapsedTime;
 
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
-import org.firstinspires.ftc.teamcode.base.BiobuzzEnums;
-import org.firstinspires.ftc.teamcode.base.DataStorage;
+import org.screamrobotics.SuperSCREAMLib.controller.PIDFController;
 
 public class  Chassis {
     public DcMotor frontLeftMotor;
@@ -22,9 +25,12 @@ public class  Chassis {
     double dblBackLeftPower;
     double dblBackRightPower;
     public boolean bolFieldCentric = false;
+    public double lastStickTime;
 
     public GoBildaPinpointDriver pinpoint;
     public double targetHeading;
+
+    PIDFController driveHeadingControl = new PIDFController(0.8, 0, 0.08, 0.1);
 
 
     double leftStickX;
@@ -51,8 +57,30 @@ public class  Chassis {
         middleRightMotor.setDirection(DcMotorSimple.Direction.REVERSE);
         backRightMotor.setDirection(DcMotorSimple.Direction.REVERSE);
     }
+    public void driveAndHold(Gamepad m_gamepad, Follower m_follower, ElapsedTime timer) {
+        double lY = -m_gamepad.left_stick_y * Math.abs(m_gamepad.left_stick_y);
+        double lX = -m_gamepad.left_stick_x * Math.abs(m_gamepad.left_stick_x);
+        double rX = -m_gamepad.right_stick_x * Math.abs(m_gamepad.right_stick_x);
+        botHeading =  m_follower.pose().heading();
+        if (Math.abs(rX) > 0.05) {
+            lastStickTime = timer.milliseconds();
+        } else if (Math.abs(lastStickTime - timer.milliseconds()) < 500) {
+            targetHeading = botHeading;
+        } else {
+            double m_deviation = AngleUnit.normalizeRadians(botHeading - targetHeading);
+            rX= driveHeadingControl.calculate(m_deviation);
+        }
+        DrivePowers powers = ManualDrive.fieldCentric(
+                lY,
+                lX,
+                rX,
+                botHeading
+        );
+        ManualDrive.driveOrHold(m_follower, powers);
+        m_follower.manual(powers);
+    }
 
-    public void drive (double m_leftStickX, double m_leftStickY, double m_rightStickX, boolean m_bolFieldCentric){
+    public void oldDrive (double m_leftStickX, double m_leftStickY, double m_rightStickX, boolean m_bolFieldCentric){
         leftStickY = (m_leftStickY * Math.abs(m_leftStickY));
         leftStickX = m_leftStickX * Math.abs(m_leftStickX);
         rotationPower = m_rightStickX * Math.abs(m_rightStickX);
