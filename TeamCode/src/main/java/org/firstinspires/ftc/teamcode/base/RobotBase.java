@@ -37,7 +37,7 @@ public class RobotBase {
     public RobotBase(HardwareMap hwMap){
         voltageSensor = hwMap.getAll(VoltageSensor.class);
 
-        expansionHubVoltageSensor = voltageSensor.get(1);
+        expansionHubVoltageSensor = hwMap.get(VoltageSensor.class, "Expansion Hub 2");
         chassisSubsystem = new Chassis(
                 hwMap.dcMotor.get("leftFront"),
                 hwMap.dcMotor.get("rightFront"),
