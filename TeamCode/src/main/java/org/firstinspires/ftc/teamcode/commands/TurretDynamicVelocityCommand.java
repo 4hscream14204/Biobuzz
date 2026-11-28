@@ -42,34 +42,13 @@ public class TurretDynamicVelocityCommand extends CommandBase {
 
     @Override
     public void initialize() {
-        if(zoneControl.getCell() == ZoneControl.Cell.REDAUDIENCELEFT){
-            targetTurretPose = cellPoseAudienceLeft;
-        }
-        else if(zoneControl.getCell() == ZoneControl.Cell.REDAUDIENCERIGHT){
-            targetTurretPose = cellPoseAudienceRight;
-        }
-        else if(zoneControl.getCell() == ZoneControl.Cell.REDSCORINGLEFT){
-            targetTurretPose = cellPoseScoringLeft;
-        }
-        else{
-            targetTurretPose = cellPoseScoringRight;
-        }
+        targetTurretPose = zoneControl.getCellPose();
     }
 
     @Override
     public void execute(){
-        if(zoneControl.getCell() == ZoneControl.Cell.REDAUDIENCELEFT){
-            targetTurretPose = cellPoseAudienceLeft;
-        }
-        else if(zoneControl.getCell() == ZoneControl.Cell.REDAUDIENCERIGHT){
-            targetTurretPose = cellPoseAudienceRight;
-        }
-        else if(zoneControl.getCell() == ZoneControl.Cell.REDSCORINGLEFT){
-            targetTurretPose = cellPoseScoringLeft;
-        }
-        else{
-            targetTurretPose = cellPoseScoringRight;
-        }
+
+        targetTurretPose = zoneControl.getCellPose();
 
         robotBase.turretSubsystem.setPositionDeg(robotBase.turretSubsystem.getTurretAngle(follower, launchPose));
         //robotBase.launcherSubsystem.setVelocity(velocity);
