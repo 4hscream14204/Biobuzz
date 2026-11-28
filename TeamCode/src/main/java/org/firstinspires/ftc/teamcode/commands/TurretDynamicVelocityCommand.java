@@ -46,10 +46,10 @@ public class TurretDynamicVelocityCommand extends CommandBase {
     @Override
     public void execute(){
 
-        // change to thisPose targetPose = zoneControl.getCellPose();;
-        // Pose virtualTarget = zoneControl.getCellPose();;
-        Pose targetPose = launchPose;
-        Pose virtualTarget = launchPose;
+         Pose targetPose = zoneControl.getCellPose();
+         Pose virtualTarget = zoneControl.getCellPose();
+         virtualTarget = targetPose;
+         targetPose = zoneControl.getCellPose();
         double speedX = follower.velocity().vx;
         double speedY = follower.velocity().vy;
         double distance = follower.pose().distance(virtualTarget);
@@ -65,10 +65,10 @@ public class TurretDynamicVelocityCommand extends CommandBase {
 
         targetTurretPose = zoneControl.getCellPose();
 
-        robotBase.turretSubsystem.setPositionDeg(robotBase.turretSubsystem.getTurretAngle(follower, targetTurretPose));
+        robotBase.turretSubsystem.setPositionDeg(robotBase.turretSubsystem.getTurretAngle(follower, virtualTarget));
         //robotBase.launcherSubsystem.setVelocity(velocity);
         //robotBase.hoodSubsystem.setPosition(0.1889);
-        robotBase.launcherSubsystem.setLaunchVelocity(follower.pose().distance(launchPose));
-        robotBase.hoodSubsystem.autoSetPosition(follower.pose().distance(launchPose));
+        robotBase.launcherSubsystem.setLaunchVelocity(distance);
+        robotBase.hoodSubsystem.autoSetPosition(distance);
     }
 }
