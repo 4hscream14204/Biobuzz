@@ -105,7 +105,7 @@ public class BurgerToadTeleOp extends OpMode {
                 .whenPressed(()->CommandScheduler.getInstance().schedule(new TransferCommand(robotBase)));
 
         chassisController.getGamepadButton(GamepadKeys.Button.START)
-                .whenPressed(()->CommandScheduler.getInstance().schedule(new ResetPoseCommand(follower, hardwareMap, chassisController)));
+                .whenPressed(()->CommandScheduler.getInstance().schedule(new ResetPoseCommand(follower, hardwareMap, chassisController, robotBase.chassisSubsystem)));
 
         backupController.getGamepadButton(GamepadKeys.Button.A)
                 .whenPressed(()->CommandScheduler.getInstance().schedule(new InstantCommand(()->robotBase.deployableRampSubsystem.undeploy())));
