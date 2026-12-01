@@ -181,8 +181,8 @@ public class BurgerToadTeleOp extends OpMode {
         CommandScheduler.getInstance().run();
         panelsTelemetry.getTelemetry().addData("Velocity", robotBase.launcherSubsystem.getVelocity());
         panelsTelemetry.getTelemetry().addData("PID Output Power", robotBase.launcherSubsystem.calculatePower(velocity));
-        panelsTelemetry.getTelemetry().addData("Left Servo Position: ", robotBase.turretSubsystem.turretServoL.getPosition());
-        panelsTelemetry.getTelemetry().addData("Right Servo Position: ", robotBase.turretSubsystem.turretServoR.getPosition());
+        //panelsTelemetry.getTelemetry().addData("Left Servo Position: ", robotBase.turretSubsystem.turretServoL.getPosition());
+        //panelsTelemetry.getTelemetry().addData("Right Servo Position: ", robotBase.turretSubsystem.turretServoR.getPosition());
       //  telemetry.addData("Turret Angle: ", robotBase.turretSubsystem.getTurretAngle(follower, TurretDynamicVelocityCommand.cellPoseScoring));
         //telemetry.addData("Turret Servo Position", robotBase.turretSubsystem.convertDegToServoPos(robotBase.turretSubsystem.getTurretAngle(follower, TurretDynamicVelocityCommand.cellPoseScoring)));
         telemetry.addData("X: ", follower.pose().x());
