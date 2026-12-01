@@ -122,7 +122,8 @@ public class Launcher{
 
     public double getLaunchVelocity(double m_Distance){
         //return ((7.6943 * m_Distance) + 986.63);
-        return ((4.3026 * m_Distance) + 1294.7);
+        double unRoundedVelocity = ((4.3026 * m_Distance) + 1294.7);
+        return ((Math.round(unRoundedVelocity / 20)) * 20);
     }
 
     public boolean isAtSpeed(){
