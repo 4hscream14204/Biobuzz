@@ -16,7 +16,7 @@ public class ZoneControl {
     public enum CellPosition{
         SCORING(new Pose(54, 86.5)),
       //  SCORINGRIGHT(new Pose(60, 70)),
-        AUDIENCE(new Pose(54, 52));;;
+        AUDIENCE(new Pose(54, 55));;;
      //   AUDIENCERIGHT(new Pose(60, 72));
 
         public final Pose pose;
@@ -40,10 +40,10 @@ public class ZoneControl {
     ); */
 
     PolygonZone audienceSide = new PolygonZone(
-            new Point(0, 0),
-            new Point(0, 71),
-            new Point(144, 71),
-            new Point(144, 0)
+            new Point(-20, -20),
+            new Point(-20, 71),
+            new Point(164, 71),
+            new Point(164, -20)
     );
 
     /*PolygonZone audienceSideRight = new PolygonZone(
