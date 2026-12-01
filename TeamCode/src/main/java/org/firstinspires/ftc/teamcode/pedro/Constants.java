@@ -52,27 +52,27 @@ public class Constants {
 
     public static ForesightConfig foresightConfig = new ForesightConfig(
             c -> {
-                Controller primaryTranslationalForward = Controller.proportional(0.22744444927454355);
-                Controller secondaryTranslationalForward = Controller.proportional(0.08403464657932966);
-                Controller primaryTranslationalLateral = Controller.proportional(0.31566653185979343);
-                Controller secondaryTranslationalLateral = Controller.proportional(0.1166303487571171);
+                Controller primaryTranslationalForward = Controller.proportional(0.20792951396724793);
+                Controller secondaryTranslationalForward = Controller.proportional(0.07682439943195897);
+                Controller primaryTranslationalLateral = Controller.proportional(0.2873780909166761);
+                Controller secondaryTranslationalLateral = Controller.proportional(0.10617852570969852);
 
                 c.forwardTranslational.set(Controller.piecewise(secondaryTranslationalForward).put(2.5, primaryTranslationalForward));
                 c.strafeTranslational.set(Controller.piecewise(secondaryTranslationalLateral).put(2.5, primaryTranslationalLateral));
 
-                c.coast.set(Controller.proportionalFeedforward(0.007436089118910154));
-                c.brake.set(Controller.proportionalFeedforward(0.006320675751073631));
+                c.coast.set(Controller.proportionalFeedforward(0.008187184654802334));
+                c.brake.set(Controller.proportionalFeedforward(0.006959106956581983));
 
-                c.headingFeedback.set(Controller.proportional(4.442987921123168));
-                c.headingBrakeCoefficients.set(Vector2D.cartesian(0.03579000192406689, 0.00926590379093892));
+                c.headingFeedback.set(Controller.proportional(4.086234802934139));
+                c.headingBrakeCoefficients.set(Vector2D.cartesian(0.06915494632002783, 0.005168688745704166));
 
-                c.linearBrakeCoefficients.set(Matrix.diag(0.11309191214935967, 0.06495114156934714));
-                c.quadraticBrakeCoefficients.set(Matrix.diag(0.0020221633438776017, 0.0019110091996189663));
+                c.linearBrakeCoefficients.set(Matrix.diag(0.12899805546260448, 0.050860910824289736));
+                c.quadraticBrakeCoefficients.set(Matrix.diag(9.865655068651787E-4, 0.0019703925514780664));
 
-                c.maxAchievableForwardVelocity.set(98.65660752518419);
-                c.maxAchievableStrafeVelocity.set(78.53564543220473);
-                c.naturalForwardDeceleration.set(20.614165419840702);
-                c.naturalStrafeDeceleration.set(47.696379022753845);
+                c.maxAchievableForwardVelocity.set(107.50561913621945);
+                c.maxAchievableStrafeVelocity.set(84.89885559576855);
+                c.naturalForwardDeceleration.set(22.898058242822575);
+                c.naturalStrafeDeceleration.set(49.76486083729203);
             }
     );
 
