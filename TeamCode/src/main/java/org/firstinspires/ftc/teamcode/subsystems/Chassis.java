@@ -64,9 +64,9 @@ public class  Chassis {
         botHeading =  m_follower.pose().heading();
         if (Math.abs(rX) > 0.05) {
             lastStickTime = timer.milliseconds();
-        } else if (Math.abs(lastStickTime - timer.milliseconds()) < 500) {
+        } else if (Math.abs(lastStickTime - timer.milliseconds()) < 100) {
             targetHeading = botHeading;
-        } else {
+        } else if ((Math.abs(lY) > 0.05) || (Math.abs(lY) >0.05)){
             double m_deviation = AngleUnit.normalizeRadians(botHeading - targetHeading);
             rX= driveHeadingControl.calculate(m_deviation);
         }
@@ -77,7 +77,6 @@ public class  Chassis {
                 botHeading
         );
         ManualDrive.driveOrHold(m_follower, powers);
-        m_follower.manual(powers);
     }
 
     public void oldDrive (double m_leftStickX, double m_leftStickY, double m_rightStickX, boolean m_bolFieldCentric){
