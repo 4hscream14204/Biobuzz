@@ -23,6 +23,7 @@ import org.firstinspires.ftc.teamcode.subsystems.DeployableRamp;
 import org.firstinspires.ftc.teamcode.subsystems.TransferBlocker;
 import org.screamrobotics.SuperSCREAMLib.command.CommandScheduler;
 import org.screamrobotics.SuperSCREAMLib.command.InstantCommand;
+import org.screamrobotics.SuperSCREAMLib.command.SequentialCommandGroup;
 import org.screamrobotics.SuperSCREAMLib.command.button.Trigger;
 import org.screamrobotics.SuperSCREAMLib.gamepad.GamepadEx;
 import org.screamrobotics.SuperSCREAMLib.gamepad.GamepadKeys;
@@ -78,13 +79,22 @@ public class BurgerToadTeleOp extends OpMode {
         }
 
         new Trigger(() -> chassisController.getTrigger(GamepadKeys.Trigger.RIGHT_TRIGGER) > 0.1)
-                .or(new Trigger(() -> chassisController.getTrigger(GamepadKeys.Trigger.LEFT_TRIGGER) > 0.1))
                 .whileActiveContinuous(() -> CommandScheduler.getInstance().schedule(
                         new InstantCommand(() -> robotBase.intakeSubsystem.setPower(
-                                (chassisController.getTrigger(GamepadKeys.Trigger.LEFT_TRIGGER) - chassisController.getTrigger(GamepadKeys.Trigger.RIGHT_TRIGGER))))))
+                                (chassisController.getTrigger(GamepadKeys.Trigger.RIGHT_TRIGGER))))))
                 .whenInactive(() -> CommandScheduler.getInstance().schedule(
                         new InstantCommand(() -> robotBase.intakeSubsystem.setPower(0))
                 ));
+        new Trigger(() -> chassisController.getTrigger(GamepadKeys.Trigger.LEFT_TRIGGER) > 0.1)
+                .whileActiveContinuous(() -> CommandScheduler.getInstance().schedule(
+                        new SequentialCommandGroup( new InstantCommand(() -> robotBase.transferBlockerSubsystem.setPosition(TransferBlocker.TransferBlockerPosition.RELEASE)),
+                                new InstantCommand(() -> robotBase.intakeSubsystem.setPower(
+                                (- chassisController.getTrigger(GamepadKeys.Trigger.LEFT_TRIGGER)))))))
+                .whenInactive(() -> CommandScheduler.getInstance().schedule(
+                        new SequentialCommandGroup( new InstantCommand(() -> robotBase.transferBlockerSubsystem.setPosition(TransferBlocker.TransferBlockerPosition.STOP)),
+                                new InstantCommand(() -> robotBase.intakeSubsystem.setPower(
+                                        (0)))))
+                );
 
         chassisController.getGamepadButton(GamepadKeys.Button.DPAD_UP)
                 .whenPressed(()->CommandScheduler.getInstance().schedule(new InstantCommand(()->velocity += 100)));
