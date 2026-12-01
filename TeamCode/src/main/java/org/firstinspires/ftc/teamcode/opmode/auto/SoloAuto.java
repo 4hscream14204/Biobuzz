@@ -148,9 +148,4 @@ public class SoloAuto extends OpMode {
         telemetry.addData("Heading: ", follower.pose().heading());
         telemetry.update();
     }
-
-    @Override
-    public void stop() {
-        DataStorage.position = follower.pose();
-    }
 }

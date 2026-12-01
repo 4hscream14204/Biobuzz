@@ -19,8 +19,8 @@ import org.screamrobotics.SuperSCREAMLib.command.FollowPathCommand;
 @Autonomous(name = "LeaveParkLeft")
 public class LeaveParkAuotLeft extends OpMode {
     RobotBase robotBase;
-    PoseFactory posefactory  = PoseFactory.degrees();
-    Pose start = posefactory.of(32 , 156, 0);
+    PoseFactory posefactory = PoseFactory.degrees();
+    Pose start = posefactory.of(32, 156, 0);
     //   Pose midpoint = posefactory.of(35, 105, 90);
     Pose park = posefactory.of(12, 141, 0);
     Follower follower;
@@ -52,11 +52,8 @@ public class LeaveParkAuotLeft extends OpMode {
         follower.update();
         CommandScheduler.getInstance().run();
     }
-
-    @Override
-    public void stop() {
-        DataStorage.position = follower.pose();
-    }
 }
+
+
 
 

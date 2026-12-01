@@ -146,9 +146,4 @@ public class  CollabRightFlowerAuto extends OpMode {
         telemetry.addData("Pollen Counter", robotBase.distanceSensorSubsystem.hasFourPollen());
         telemetry.update();
     }
-
-    @Override
-    public void stop() {
-        DataStorage.position = follower.pose();
-    }
 }
