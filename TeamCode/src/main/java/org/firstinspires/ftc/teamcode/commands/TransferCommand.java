@@ -14,8 +14,8 @@ public class TransferCommand extends SequentialCommandGroup {
 
         addCommands(
                 new InstantCommand(() -> robotBase.transferBlockerSubsystem.setPosition(TransferBlocker.TransferBlockerPosition.RELEASE)),
-                new WaitCommand(100),
-                new InstantCommand(() -> robotBase.intakeSubsystem.setPower(-0.6)),
+                new WaitCommand(140),
+                new InstantCommand(() -> robotBase.intakeSubsystem.setPower(-1.0)),
                 new WaitCommand(1000),
                 new ParallelCommandGroup(
                         new InstantCommand(()->robotBase.transferBlockerSubsystem.setPosition(TransferBlocker.TransferBlockerPosition.STOP)),

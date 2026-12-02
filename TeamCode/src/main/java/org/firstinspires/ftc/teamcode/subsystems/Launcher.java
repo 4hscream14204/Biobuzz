@@ -32,7 +32,7 @@ public class Launcher{
     double voltage;
     double adjustedVelocity;
     double power;
-    public static double proportional = 0.002;
+    public static double proportional = 0.006;
     double error;
     double xSpeed;
     double ySpeed;
@@ -46,7 +46,7 @@ public class Launcher{
     double currentVelocity;
 
     public static double feedforwardIntercept = 0.87484135;
-    public static double bangThreshold = 30;
+    public static double bangThreshold = 70;
     public static double feedforwardSlope = 0.00434553;
 
     public Launcher(DcMotorEx m_Launcher, VoltageSensor m_voltageSensor){

@@ -81,7 +81,7 @@ public class BurgerToadTeleOp extends OpMode {
         new Trigger(() -> chassisController.getTrigger(GamepadKeys.Trigger.RIGHT_TRIGGER) > 0.1)
                 .whileActiveContinuous(() -> CommandScheduler.getInstance().schedule(
                         new InstantCommand(() -> robotBase.intakeSubsystem.setPower(
-                                (chassisController.getTrigger(GamepadKeys.Trigger.RIGHT_TRIGGER))))))
+                                (- chassisController.getTrigger(GamepadKeys.Trigger.RIGHT_TRIGGER))))))
                 .whenInactive(() -> CommandScheduler.getInstance().schedule(
                         new InstantCommand(() -> robotBase.intakeSubsystem.setPower(0))
                 ));
@@ -89,7 +89,7 @@ public class BurgerToadTeleOp extends OpMode {
                 .whileActiveContinuous(() -> CommandScheduler.getInstance().schedule(
                         new SequentialCommandGroup( new InstantCommand(() -> robotBase.transferBlockerSubsystem.setPosition(TransferBlocker.TransferBlockerPosition.RELEASE)),
                                 new InstantCommand(() -> robotBase.intakeSubsystem.setPower(
-                                (- chassisController.getTrigger(GamepadKeys.Trigger.LEFT_TRIGGER)))))))
+                                (chassisController.getTrigger(GamepadKeys.Trigger.LEFT_TRIGGER)))))))
                 .whenInactive(() -> CommandScheduler.getInstance().schedule(
                         new SequentialCommandGroup( new InstantCommand(() -> robotBase.transferBlockerSubsystem.setPosition(TransferBlocker.TransferBlockerPosition.STOP)),
                                 new InstantCommand(() -> robotBase.intakeSubsystem.setPower(

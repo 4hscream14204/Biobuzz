@@ -64,7 +64,7 @@ public class  Chassis {
         botHeading =  m_follower.pose().heading();
         if (Math.abs(rX) > 0.05) {
             lastStickTime = timer.milliseconds();
-        } else if (Math.abs(lastStickTime - timer.milliseconds()) < 100) {
+        } else if (Math.abs(lastStickTime - timer.milliseconds()) < 500) {
             targetHeading = botHeading;
         } else if ((Math.abs(lY) > 0.05) || (Math.abs(lY) >0.05)){
             double m_deviation = AngleUnit.normalizeRadians(botHeading - targetHeading);
