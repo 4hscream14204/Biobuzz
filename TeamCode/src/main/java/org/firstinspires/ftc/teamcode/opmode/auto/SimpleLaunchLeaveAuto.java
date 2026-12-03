@@ -26,11 +26,11 @@ import org.screamrobotics.SuperSCREAMLib.command.WaitCommand;
 @Autonomous (name = "launch and leave")
 public class SimpleLaunchLeaveAuto extends OpMode {
     PoseFactory posefactory  = PoseFactory.degrees();
-    Pose start = posefactory.of(33.7, 6.1, 180);
-    Pose preGarden = posefactory.of(20,6,180);
-    Pose garden = posefactory.of(4.5,6,180);
-    Pose midPark = posefactory.of(23,60,180);
-    Pose park = posefactory.of(9, 91, 180);
+    Pose start = posefactory.of(37.0, 6.1, 180);
+    Pose preGarden = posefactory.of(23.4,6,180);
+    Pose garden = posefactory.of(7.9,6,180);
+    Pose midPark = posefactory.of(26.4,60,180);
+    Pose park = posefactory.of(13, 91, 180);
     Follower follower;
     RobotBase robotBase;
     Path toGarden;
@@ -38,6 +38,7 @@ public class SimpleLaunchLeaveAuto extends OpMode {
     Path toPark;
     Path atPark;
     SequentialCommandGroup commandGroup;
+    TurretDynamicVelocityCommand turretCommand;
     PolygonZone robotZone = new PolygonZone(18, 18);
     ZoneControl zoneControl;
 
@@ -56,19 +57,23 @@ public class SimpleLaunchLeaveAuto extends OpMode {
         toPark = line(garden,midPark).constant(midPark).with(Constants.foresightConfig.maxPathSpeed.at(1.0));
         atPark = line(midPark,park).constant(park);
 
+        zoneControl.updateRobotZone();
+        robotBase.turretSubsystem.setPositionDeg(robotBase.turretSubsystem.getTurretAngle(follower, zoneControl.getCellPose()));
+        robotBase.hoodSubsystem.autoSetPosition(follower.pose().distance(zoneControl.getCellPose()));
+        turretCommand = new TurretDynamicVelocityCommand(zoneControl, robotBase, follower);
 
         commandGroup = new SequentialCommandGroup(
 
-                new WaitCommand(1500),
+                new WaitCommand(2000),
                 new TransferCommand(robotBase),
-                new WaitCommand(1000),
                 new InstantCommand(() -> robotBase.intakeSubsystem.setPower(-1)),
                 new FollowPathCommand(follower, toGarden),
-                new InstantCommand(() -> robotBase.intakeSubsystem.setPower(-1)),
                 new FollowPathCommand(follower, gardenBrake),
                 new FollowPathCommand(follower, toPark),
-                new FollowPathCommand(follower, atPark)
-
+                new FollowPathCommand(follower, atPark),
+                new InstantCommand(() -> robotBase.intakeSubsystem.setPower(0)),
+                new InstantCommand(() -> CommandScheduler.getInstance().cancel(turretCommand)),
+                new InstantCommand(() -> robotBase.launcherSubsystem.setPower(0))
 
 
                 /*  new WaitCommand(3000),
@@ -87,7 +92,7 @@ public class SimpleLaunchLeaveAuto extends OpMode {
         CommandScheduler.getInstance().schedule(
                 commandGroup
         );
-        CommandScheduler.getInstance().schedule(new TurretDynamicVelocityCommand(zoneControl, robotBase, follower));
+        CommandScheduler.getInstance().schedule(turretCommand);
     }
 
     @Override
