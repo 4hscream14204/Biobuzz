@@ -1,0 +1,48 @@
+package org.firstinspires.ftc.teamcode.opmode.auto;
+
+import static org.firstinspires.ftc.robotcore.external.BlocksOpModeCompanion.hardwareMap;
+import static org.firstinspires.ftc.robotcore.external.BlocksOpModeCompanion.telemetry;
+
+import com.pedropathing.api.PoseFactory;
+import com.pedropathing.follower.Follower;
+import com.pedropathing.math.Pose;
+import com.qualcomm.robotcore.eventloop.opmode.OpMode;
+
+import org.firstinspires.ftc.teamcode.base.ZoneControl;
+import org.firstinspires.ftc.teamcode.pedro.Constants;
+import org.screamrobotics.SuperSCREAMLib.command.CommandScheduler;
+import org.screamrobotics.SuperSCREAMLib.command.FollowPathCommand;
+import org.screamrobotics.SuperSCREAMLib.command.SequentialCommandGroup;
+
+public class OpModeThatDoesNothing extends OpMode{
+    PoseFactory posefactory = PoseFactory.degrees();
+    Follower follower;
+    Pose start = posefactory.of(5, 85, 270);
+    SequentialCommandGroup commandGroup;
+
+    @Override
+    public void init() {
+        CommandScheduler.getInstance().reset();
+        follower = Constants.create(hardwareMap);
+        follower.setPose(start);
+        commandGroup = new SequentialCommandGroup();
+    }
+
+    @Override
+    public void start() {
+        CommandScheduler.getInstance().schedule(
+                commandGroup
+        );
+    }
+
+    @Override
+    public void loop() {
+        follower.update();
+        CommandScheduler.getInstance().run();
+        telemetry.addData("X: ", follower.pose().x());
+        telemetry.addData("Y: ", follower.pose().y());
+        telemetry.addData("Heading: ", follower.pose().heading());
+        telemetry.update();
+    }
+}
+
