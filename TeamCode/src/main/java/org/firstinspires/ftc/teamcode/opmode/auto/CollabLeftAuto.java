@@ -28,8 +28,9 @@ public class CollabLeftAuto extends OpMode {
     PoseFactory posefactory  = PoseFactory.degrees();
     Pose start = posefactory.of(27.6, 134.1, 0);
     Pose launch = posefactory.of(44.7,118.1,90);
-    Pose flower = posefactory.of(44.7,125.9,90);
-    Pose park = posefactory.of(4.3, 120, 0);
+    Pose flower = posefactory.of(44.7,125.4,90);
+    Pose shake = posefactory.of(44.5,125.4,90);
+    Pose park = posefactory.of(8, 120, 0);
     Follower follower;
     RobotBase robotBase;
     Path toLaunch;
@@ -61,11 +62,17 @@ public class CollabLeftAuto extends OpMode {
 
         commandGroup = new SequentialCommandGroup(
 
-                new WaitCommand(2000),
-                new TransferCommand(robotBase),
-                new InstantCommand(() -> robotBase.intakeSubsystem.setPower(-1)),
+                //new WaitCommand(2000),
+                /*new TransferCommand(robotBase),
+                new InstantCommand(() -> robotBase.intakeSubsystem.setPower(-1)),*/
                 new FollowPathCommand(follower, toLaunch),
+                new WaitCommand(2000),
+                new InstantCommand(() -> robotBase.deployableRampSubsystem.deploy()),
+                new WaitCommand(1000),
                 new FollowPathCommand(follower, toFlower),
+                new InstantCommand(() -> robotBase.intakeSubsystem.setPower(-1)),
+                new WaitCommand(2000),
+                new InstantCommand(() -> robotBase.intakeSubsystem.setPower(0)),
                 new FollowPathCommand(follower, atPark),
                 new InstantCommand(() -> robotBase.intakeSubsystem.setPower(0)),
                 new InstantCommand(() -> CommandScheduler.getInstance().cancel(turretCommand)),
