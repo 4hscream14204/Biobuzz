@@ -45,13 +45,14 @@ public class SoloAutoAround extends OpMode {
     Path almostParked;
 
     RobotBase robotBase;
+    TurretDynamicVelocityCommand turretCommand;
+
     ZoneControl zoneControl;
     PolygonZone robotZone = new PolygonZone(18, 18);
 
-    Pose start = poseFactory.of(51,6,180);
-    Pose garden = poseFactory.of(13,8,180);
-    Pose garden2 = poseFactory.of(9.5,8,90);
-
+    Pose start = poseFactory.of(37.0,6.1,180);
+    Pose garden = poseFactory.of(23.4,6,180);
+    Pose garden2 = poseFactory.of(7.9,6,180);
     Pose sideHive1 = poseFactory.of(24, 36, 90);
     Pose sideHive2 = poseFactory.of(24, 94, 90);
     Pose shootFirstTime = poseFactory.of(40,119,90);
@@ -86,8 +87,14 @@ public class SoloAutoAround extends OpMode {
 
         robotBase = new RobotBase(hardwareMap);
         zoneControl = new ZoneControl(robotZone, follower);
+        turretCommand = new TurretDynamicVelocityCommand(zoneControl, robotBase, follower);
+        robotBase.hoodSubsystem.autoSetPosition(follower.pose().distance(zoneControl.getCellPose()));
+        robotBase.turretSubsystem.setPositionDeg(robotBase.turretSubsystem.getTurretAngle(follower, zoneControl.getCellPose()));
+
+
 
         commandGroup = new SequentialCommandGroup(
+
                 new WaitCommand(1000),
                 new InstantCommand(()->robotBase.intakeSubsystem.setPower(1)),
                 new WaitUntilCommand(() -> robotBase.launcherSubsystem.isAtSpeed()).withTimeout(500),
@@ -113,46 +120,10 @@ public class SoloAutoAround extends OpMode {
                 new FollowPathCommand(follower, almostParked),
                 new FollowPathCommand(follower,toCompletePark)
 
+
+
         );
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-            /*    //new InstantCommand(() -> robotBase.intakeSubsystem.setPower(1)),
-                new TransferCommand(robotBase, follower),
-                //new LaunchCommand(robotBase, 800),
-                new InstantCommand(() -> robotBase.intakeSubsystem.setPower(0.5)),
-                new FollowPathCommand(follower,path1),
-                new FollowPathCommand(follower,path2),
-                new FollowPathCommand(follower,path3),
-                new InstantCommand(() -> robotBase.intakeSubsystem.setPower(1)),
-                new TransferCommand(robotBase, follower),
-                //new LaunchCommand(robotBase, 800),
-                new InstantCommand(() -> robotBase.intakeSubsystem.setPower(0.5)),
-                new FollowPathCommand(follower,path4),
-                new InstantCommand(() -> robotBase.intakeSubsystem.setPower(1)),
-                new WaitCommand(800),
-                new InstantCommand(() -> robotBase.intakeSubsystem.setPower(.5)),
-                new FollowPathCommand(follower,path5),
-                new FollowPathCommand( follower,path6),
-                new InstantCommand(() -> robotBase.intakeSubsystem.setPower(1)),
-                new TransferCommand(robotBase, follower),
-                //new LaunchCommand(robotBase, 800),
-                new InstantCommand(() -> robotBase.intakeSubsystem.setPower(0.5)),
-                new FollowPathCommand(follower,path7)); */
 
     }
 
@@ -161,7 +132,9 @@ public class SoloAutoAround extends OpMode {
         CommandScheduler.getInstance().schedule(
                 commandGroup
         );
-        CommandScheduler.getInstance().schedule(new TurretDynamicVelocityCommand(zoneControl, robotBase, follower));
+     //   CommandScheduler.getInstance().schedule(turretCommand);
+
+   //     CommandScheduler.getInstance().schedule(new TurretDynamicVelocityCommand(zoneControl, robotBase, follower));
     }
 
     @Override
