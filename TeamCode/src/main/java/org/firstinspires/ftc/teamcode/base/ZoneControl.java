@@ -12,7 +12,6 @@ public class ZoneControl {
         SCORING,
         NOZONE
     }
-
     public enum CellPosition{
         SCORING(new Pose(57.75, 86.5)),
       //  SCORINGRIGHT(new Pose(60, 70)),
