@@ -9,24 +9,36 @@ import com.pedropathing.math.Pose;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
+import org.firstinspires.ftc.teamcode.base.RobotBase;
 import org.firstinspires.ftc.teamcode.base.ZoneControl;
+import org.firstinspires.ftc.teamcode.commands.ResetPoseCommand;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 import org.screamrobotics.SuperSCREAMLib.command.CommandScheduler;
 import org.screamrobotics.SuperSCREAMLib.command.FollowPathCommand;
 import org.screamrobotics.SuperSCREAMLib.command.SequentialCommandGroup;
+import org.screamrobotics.SuperSCREAMLib.gamepad.GamepadEx;
+import org.screamrobotics.SuperSCREAMLib.gamepad.GamepadKeys;
+
 @TeleOp(name = "Coordinate Opmode")
 public class OpModeThatDoesNothing extends OpMode{
     PoseFactory posefactory = PoseFactory.degrees();
     Follower follower;
+    GamepadEx chassisController;
+    RobotBase robotBase;
+
     Pose start = posefactory.of(37, 6.1, 180);
     SequentialCommandGroup commandGroup;
 
     @Override
     public void init() {
+        chassisController = new GamepadEx(gamepad1);
         CommandScheduler.getInstance().reset();
         follower = Constants.create(hardwareMap);
         follower.setPose(start);
         commandGroup = new SequentialCommandGroup();
+        chassisController.getGamepadButton(GamepadKeys.Button.START)
+                .whenPressed(()->CommandScheduler.getInstance().schedule(new ResetPoseCommand(follower, hardwareMap, chassisController, robotBase.chassisSubsystem)));
+
     }
 
     @Override
