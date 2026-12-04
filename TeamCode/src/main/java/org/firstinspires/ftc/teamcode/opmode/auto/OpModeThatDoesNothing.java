@@ -7,17 +7,18 @@ import com.pedropathing.api.PoseFactory;
 import com.pedropathing.follower.Follower;
 import com.pedropathing.math.Pose;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
+import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 import org.firstinspires.ftc.teamcode.base.ZoneControl;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 import org.screamrobotics.SuperSCREAMLib.command.CommandScheduler;
 import org.screamrobotics.SuperSCREAMLib.command.FollowPathCommand;
 import org.screamrobotics.SuperSCREAMLib.command.SequentialCommandGroup;
-
+@TeleOp(name = "Coordinate Opmode")
 public class OpModeThatDoesNothing extends OpMode{
     PoseFactory posefactory = PoseFactory.degrees();
     Follower follower;
-    Pose start = posefactory.of(5, 85, 270);
+    Pose start = posefactory.of(37, 6.1, 180);
     SequentialCommandGroup commandGroup;
 
     @Override
@@ -41,7 +42,7 @@ public class OpModeThatDoesNothing extends OpMode{
         CommandScheduler.getInstance().run();
         telemetry.addData("X: ", follower.pose().x());
         telemetry.addData("Y: ", follower.pose().y());
-        telemetry.addData("Heading: ", follower.pose().heading());
+        telemetry.addData("Heading: ", Math.toDegrees(follower.pose().heading()));
         telemetry.update();
     }
 }
