@@ -14,9 +14,9 @@ public class ZoneControl {
     }
 
     public enum CellPosition{
-        SCORING(new Pose(54, 86.5)),
+        SCORING(new Pose(57.75, 86.5)),
       //  SCORINGRIGHT(new Pose(60, 70)),
-        AUDIENCE(new Pose(54, 55));;;
+        AUDIENCE(new Pose(57.75, 55));;;
      //   AUDIENCERIGHT(new Pose(60, 72));
 
         public final Pose pose;
