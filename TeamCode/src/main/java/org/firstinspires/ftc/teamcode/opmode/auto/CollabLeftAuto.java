@@ -35,6 +35,7 @@ public class CollabLeftAuto extends OpMode {
     RobotBase robotBase;
     Path toLaunch;
     Path toFlower;
+    Path toShake;
     Path atPark;
     SequentialCommandGroup commandGroup;
     TurretDynamicVelocityCommand turretCommand;
@@ -53,7 +54,8 @@ public class CollabLeftAuto extends OpMode {
         follower.setPose(start);
         toLaunch = line(start, launch).linear(start,launch).with(Constants.foresightConfig.maxPathSpeed.at(0.8));
         toFlower = line(launch, flower).constant(launch).with(Constants.foresightConfig.maxPathSpeed.at(0.2));
-        atPark = line(flower,park).linear(flower, park);
+        toShake = line(flower, shake).constant(flower).with(Constants.foresightConfig.maxPathSpeed.at(0.2));
+        atPark = line(shake,park).linear(shake, park);
 
         zoneControl.updateRobotZone();
         robotBase.turretSubsystem.setPositionDeg(robotBase.turretSubsystem.getTurretAngle(follower, zoneControl.getCellPose()));
@@ -63,16 +65,20 @@ public class CollabLeftAuto extends OpMode {
         commandGroup = new SequentialCommandGroup(
 
                 //new WaitCommand(2000),
-                /*new TransferCommand(robotBase),
-                new InstantCommand(() -> robotBase.intakeSubsystem.setPower(-1)),*/
+                /*new TransferCommand(robotBase),*/
+                new WaitCommand(16000),
+                new InstantCommand(() -> robotBase.intakeSubsystem.setPower(-1)),
                 new FollowPathCommand(follower, toLaunch),
-                new WaitCommand(2000),
+                new TransferCommand(robotBase),
                 new InstantCommand(() -> robotBase.deployableRampSubsystem.deploy()),
                 new WaitCommand(1000),
                 new FollowPathCommand(follower, toFlower),
                 new InstantCommand(() -> robotBase.intakeSubsystem.setPower(-1)),
-                new WaitCommand(2000),
+                new WaitCommand(1000),
+                new FollowPathCommand(follower, toShake),
+                new WaitCommand(1000),
                 new InstantCommand(() -> robotBase.intakeSubsystem.setPower(0)),
+                new TransferCommand(robotBase),
                 new FollowPathCommand(follower, atPark),
                 new InstantCommand(() -> robotBase.intakeSubsystem.setPower(0)),
                 new InstantCommand(() -> CommandScheduler.getInstance().cancel(turretCommand)),
