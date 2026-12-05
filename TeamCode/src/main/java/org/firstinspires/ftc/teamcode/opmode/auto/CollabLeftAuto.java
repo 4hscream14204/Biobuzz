@@ -66,13 +66,13 @@ public class CollabLeftAuto extends OpMode {
 
                 //new WaitCommand(2000),
                 /*new TransferCommand(robotBase),*/
+                new WaitCommand(16000),
                 new InstantCommand(() -> robotBase.intakeSubsystem.setPower(-1)),
                 new FollowPathCommand(follower, toLaunch),
-                new WaitCommand(2000),
-                new TransferCommand(robotBase),
                 new InstantCommand(() -> robotBase.deployableRampSubsystem.deploy()),
                 new WaitCommand(1000),
                 new FollowPathCommand(follower, toFlower),
+                new TransferCommand(robotBase),
                 new InstantCommand(() -> robotBase.intakeSubsystem.setPower(-1)),
                 new WaitCommand(1000),
                 new FollowPathCommand(follower, toShake),
