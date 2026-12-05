@@ -12,6 +12,7 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.util.ElapsedTime;
 import com.skeletonarmy.marrow.zones.PolygonZone;
 
+import org.firstinspires.ftc.teamcode.base.CustomGamepad;
 import org.firstinspires.ftc.teamcode.base.DataStorage;
 import org.firstinspires.ftc.teamcode.base.RobotBase;
 import org.firstinspires.ftc.teamcode.base.ZoneControl;
@@ -43,6 +44,8 @@ public class BurgerToadTeleOp extends OpMode {
     ZoneControl zoneControl;
     public double intakePower = 0;
     PanelsTelemetry panelsTelemetry = PanelsTelemetry.INSTANCE;
+    CustomGamepad mainControllerCG;
+    CustomGamepad backupControllerCG;
 
     PolygonZone robotZone = new PolygonZone(18, 18);
 
@@ -96,7 +99,13 @@ public class BurgerToadTeleOp extends OpMode {
                                         (0)))))
                 );
 
-        chassisController.getGamepadButton(GamepadKeys.Button.DPAD_UP)
+        mainControllerCG = new CustomGamepad(chassisController, robotBase, follower, hardwareMap);
+        mainControllerCG.chassisControl();
+
+        backupControllerCG = new CustomGamepad(backupController, robotBase, follower, hardwareMap);
+        backupControllerCG.backupControl();
+
+        /*chassisController.getGamepadButton(GamepadKeys.Button.DPAD_UP)
                 .whenPressed(()->CommandScheduler.getInstance().schedule(new InstantCommand(()->velocity += 100)));
 
         chassisController.getGamepadButton(GamepadKeys.Button.DPAD_DOWN)
@@ -127,7 +136,7 @@ public class BurgerToadTeleOp extends OpMode {
                 .whenPressed(()->CommandScheduler.getInstance().schedule(new InstantCommand(()->robotBase.transferBlockerSubsystem.setPosition(TransferBlocker.TransferBlockerPosition.RELEASE))));
 
         new Trigger(()->robotBase.distanceSensorSubsystem.hasFourPollen())
-                .whenActive(()->CommandScheduler.getInstance().schedule(new InstantCommand(()->chassisController.gamepad.rumble(1000))));
+                .whenActive(()->CommandScheduler.getInstance().schedule(new InstantCommand(()->chassisController.gamepad.rumble(1000))));*/
 
         follower.setPose(start);
 
