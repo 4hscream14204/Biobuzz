@@ -13,129 +13,121 @@ import com.skeletonarmy.marrow.zones.PolygonZone;
 
 import org.firstinspires.ftc.teamcode.base.RobotBase;
 import org.firstinspires.ftc.teamcode.base.ZoneControl;
-import org.firstinspires.ftc.teamcode.commands.TransferBlockerCommand;
 import org.firstinspires.ftc.teamcode.commands.TransferCommand;
 import org.firstinspires.ftc.teamcode.commands.TurretDynamicVelocityCommand;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
+import org.firstinspires.ftc.teamcode.subsystems.DeployableRamp;
 import org.firstinspires.ftc.teamcode.subsystems.TransferBlocker;
 import org.screamrobotics.SuperSCREAMLib.command.CommandScheduler;
 import org.screamrobotics.SuperSCREAMLib.command.FollowPathCommand;
 import org.screamrobotics.SuperSCREAMLib.command.InstantCommand;
 import org.screamrobotics.SuperSCREAMLib.command.SequentialCommandGroup;
 import org.screamrobotics.SuperSCREAMLib.command.WaitCommand;
-import org.screamrobotics.SuperSCREAMLib.command.WaitUntilCommand;
 
 @Disabled
 @Autonomous (name = "SoloAutoAround")
 public class SoloAutoAround extends OpMode {
+    PoseFactory posefactory  = PoseFactory.degrees();
+    Pose start = posefactory.of(37.0, 6.1, 180);
+    Pose preGarden = posefactory.of(23.4,6,180);
+    Pose garden = posefactory.of(7.9,6,180);
+    Pose firstFlower = posefactory.of(46,123,90);
+    Pose intakeFlower1 = posefactory.of(46,126,90);
+ //might not need   Pose travelToFlower2 = posefactory.of(24,84,180);
+ //might not need   Pose intakeFlower2 = posefactory.of(18,48,180);
+
+  // find pose for reverse from flower 2  Pose midPark = posefactory.of(26.4,60,180);
+    Pose parking = posefactory.of(13, 91, 180);
     Follower follower;
-    PoseFactory poseFactory = PoseFactory.degrees();
-    Path toGardenFast;
-    Path toGardenSlow;
-  //  Path lineUpToHive;
-  //  Path goThroughHive;
- //   Path shootAfterHive;
-    Path goToFirstFlower;
-    Path collectFirstFlower;
-    Path atFlower2;
-    Path park;
-    Path lineUpToPollen1;
-    Path travelToPollen2;
-    Path slowflower2;
-
     RobotBase robotBase;
-    TurretDynamicVelocityCommand turretCommand;
-
-    ZoneControl zoneControl;
-    PolygonZone robotZone = new PolygonZone(18, 18);
-
-    Pose start = poseFactory.of(37.0,6.1,180);
-    Pose garden = poseFactory.of(23.4,6,180);
-    Pose garden2 = poseFactory.of(9,6,180);
-    //Pose shootFirstTime = poseFactory.of(57,121,180);
-    Pose firstFlower = poseFactory.of(46,123,90);
-    Pose goUpToPollen = poseFactory.of(46, 126, 90);
-    Pose travleToFlowertwo = poseFactory.of(24,84,180);
-    Pose secondFlower = poseFactory.of(18,48,180);
-    Pose goUpToPollenTwo = poseFactory.of(12, 48, 180);
-
- //   Pose halfPark = poseFactory.of(9, 24, 90);
-    Pose parking = poseFactory.of(9,95,90);
-
+    Path toGarden;
+    Path gardenBrake;
+    Path toFlower1;
+    Path atFlower1;
+    Path reverseFlower;
+    Path park;
     SequentialCommandGroup commandGroup;
+    TurretDynamicVelocityCommand turretCommand;
+    PolygonZone robotZone = new PolygonZone(18, 18);
+    ZoneControl zoneControl;
+
+
     @Override
-    public void init(){
+    public void init() {
         CommandScheduler.getInstance().reset();
-        follower = Constants.create(hardwareMap);
-        toGardenFast = line(start,garden).linear(start,garden).with(Constants.foresightConfig.maxPathSpeed.at(0.2));
-        toGardenSlow = line(garden,garden2).linear(garden,garden2).with(Constants.foresightConfig.maxPathSpeed.at(0.2));
-        goToFirstFlower = line(garden2,firstFlower).linear(garden2,firstFlower);
-        lineUpToPollen1 = line(firstFlower, goUpToPollen).linear(firstFlower, goUpToPollen).with(Constants.foresightConfig.maxPathSpeed.at(0.2));
-        travelToPollen2 = line(goUpToPollen, travleToFlowertwo).constant(secondFlower).with(Constants.foresightConfig.maxPathSpeed.at(0.2));
-        atFlower2 = line(travleToFlowertwo,secondFlower ).linear(secondFlower, travleToFlowertwo).with(Constants.foresightConfig.maxPathSpeed.at(1.0));
-        slowflower2 = line(secondFlower,goUpToPollenTwo).constant(secondFlower);
-        park = line(goUpToPollenTwo, parking).constant(parking);
-
-
-        follower.setPose(start);
-
         robotBase = new RobotBase(hardwareMap);
+        follower = Constants.create(hardwareMap);
         zoneControl = new ZoneControl(robotZone, follower);
-        turretCommand = new TurretDynamicVelocityCommand(zoneControl, robotBase, follower);
-        robotBase.hoodSubsystem.autoSetPosition(follower.pose().distance(zoneControl.getCellPose()));
+        robotBase.transferBlockerSubsystem.setPosition(TransferBlocker.TransferBlockerPosition.STOP);
+        robotBase.deployableRampSubsystem.setPosition(DeployableRamp.DeployableRampPosition.AWAY);
+        follower.setPose(start);
+        toGarden = line(start, preGarden).constant(start).with(Constants.foresightConfig.maxPathSpeed.at(0.8));
+        gardenBrake = line(preGarden, garden).constant(garden).with(Constants.foresightConfig.maxPathSpeed.at(0.2));
+        toFlower1 = line(garden,firstFlower).linear(garden,firstFlower).with(Constants.foresightConfig.maxPathSpeed.at(1.0));
+        atFlower1 = line(firstFlower,intakeFlower1).constant(intakeFlower1).with(Constants.foresightConfig.maxPathSpeed.at(0.2));;
+        park = line(intakeFlower1,parking).linear(intakeFlower1,parking).with(Constants.foresightConfig.maxPathSpeed.at(1.0));
+
+        zoneControl.updateRobotZone();
         robotBase.turretSubsystem.setPositionDeg(robotBase.turretSubsystem.getTurretAngle(follower, zoneControl.getCellPose()));
-
-
+        robotBase.hoodSubsystem.autoSetPosition(follower.pose().distance(zoneControl.getCellPose()));
+        turretCommand = new TurretDynamicVelocityCommand(zoneControl, robotBase, follower);
 
         commandGroup = new SequentialCommandGroup(
 
-                new WaitCommand(1000),
-                //new InstantCommand(()->robotBase.intakeSubsystem.setPower(1)),
-                //new WaitUntilCommand(() -> robotBase.launcherSubsystem.isAtSpeed()).withTimeout(500),
-               // new TransferCommand(robotBase),
-                new FollowPathCommand(follower,toGardenFast),
-                new FollowPathCommand(follower,toGardenSlow),
-                new FollowPathCommand(follower,goToFirstFlower)
-               // new TransferBlockerCommand(robotBase, TransferBlocker.TransferBlockerPosition.STOP),
-              /*  new FollowPathCommand(follower,lineUpToPollen1),
-                new FollowPathCommand(follower, travelToPollen2),
-               // new TransferCommand(robotBase),
-               // new WaitCommand(1500),
-                //new InstantCommand(() -> robotBase.deployableRampSubsystem.deploy()),
-                new FollowPathCommand(follower,atFlower2),
-                new FollowPathCommand(follower,slowflower2),
-                //new WaitCommand(2000),
-                new FollowPathCommand(follower,park)
-
-              */
-
+                new WaitCommand(2000),
+                new TransferCommand(robotBase),
+                new InstantCommand(() -> robotBase.intakeSubsystem.setPower(-1)),
+                new FollowPathCommand(follower, toGarden),
+                new FollowPathCommand(follower, gardenBrake),
+                new InstantCommand(() -> robotBase.intakeSubsystem.setPower(0.5)),
+                new FollowPathCommand(follower, toFlower1),
+                new WaitCommand(2000),
+                new TransferCommand(robotBase),
+                new InstantCommand(() -> robotBase.intakeSubsystem.setPower(-1)),
+                new FollowPathCommand(follower, atFlower1),
+                new WaitCommand(2000),
+                new TransferCommand(robotBase),
+                new InstantCommand(() -> robotBase.intakeSubsystem.setPower(-1)),
+                new FollowPathCommand(follower,park),
+                new InstantCommand(() -> robotBase.intakeSubsystem.setPower(0)),
+                new InstantCommand(() -> CommandScheduler.getInstance().cancel(turretCommand)),
+                new InstantCommand(() -> robotBase.launcherSubsystem.setPower(0))
 
 
+                /*  new WaitCommand(3000),
+                new TransferCommand(robotBase),
+                new InstantCommand(() -> robotBase.intakeSubsystem.setPower(-1)),
+                new FollowPathCommand(follower, path),
+                new FollowPathCommand(follower, path2)
 
+               */
         );
-
-
     }
 
     @Override
-    public void start(){
+    public void start() {
+        zoneControl.updateRobotZone();
         CommandScheduler.getInstance().schedule(
                 commandGroup
         );
-       CommandScheduler.getInstance().schedule(turretCommand);
-
-        CommandScheduler.getInstance().schedule(new TurretDynamicVelocityCommand(zoneControl, robotBase, follower));
+        CommandScheduler.getInstance().schedule(turretCommand);
     }
 
     @Override
-    public void loop(){
-        follower.update();
+    public void loop() {
         zoneControl.updateRobotZone();
+
+        follower.update();
         CommandScheduler.getInstance().run();
         telemetry.addData("X: ", follower.pose().x());
         telemetry.addData("Y: ", follower.pose().y());
-        telemetry.addData("Heading: ", follower.pose().heading());
-        telemetry.update();
+        telemetry . addData("heading",Math.toDegrees( follower.pose().heading()));
     }
 
+    @Override
+    public void stop() {
+
+    }
 }
+
+
