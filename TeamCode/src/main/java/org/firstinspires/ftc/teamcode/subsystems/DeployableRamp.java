@@ -8,7 +8,7 @@ public class DeployableRamp {
     public boolean isDeployed;
 
     public enum DeployableRampPosition{
-        AWAY(0.6722),
+        AWAY(0.66),
         DEPLOYED(0.1944);
         public final double value;
 
