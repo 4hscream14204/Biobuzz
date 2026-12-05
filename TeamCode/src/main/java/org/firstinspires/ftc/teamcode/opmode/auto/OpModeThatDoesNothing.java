@@ -24,23 +24,15 @@ import org.screamrobotics.SuperSCREAMLib.gamepad.GamepadKeys;
 public class OpModeThatDoesNothing extends OpMode{
     PoseFactory posefactory = PoseFactory.degrees();
     Follower follower;
-    GamepadEx chassisController;
-    RobotBase robotBase;
-
     Pose start = posefactory.of(37, 6.1, 180);
     SequentialCommandGroup commandGroup;
 
     @Override
     public void init() {
-        robotBase = new RobotBase(hardwareMap);
-        chassisController = new GamepadEx(gamepad1);
         CommandScheduler.getInstance().reset();
         follower = Constants.create(hardwareMap);
         follower.setPose(start);
         commandGroup = new SequentialCommandGroup();
-        chassisController.getGamepadButton(GamepadKeys.Button.START)
-                .whenPressed(()->CommandScheduler.getInstance().schedule(new ResetPoseCommand(follower, hardwareMap, chassisController, robotBase.chassisSubsystem)));
-
     }
 
     @Override
@@ -60,4 +52,3 @@ public class OpModeThatDoesNothing extends OpMode{
         telemetry.update();
     }
 }
-
