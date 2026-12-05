@@ -179,15 +179,15 @@ public class BurgerToadTeleOp extends OpMode {
 
         follower.update();
         CommandScheduler.getInstance().run();
-        panelsTelemetry.getTelemetry().addData("Velocity", robotBase.launcherSubsystem.getVelocity());
-        panelsTelemetry.getTelemetry().addData("PID Output Power", robotBase.launcherSubsystem.calculatePower(velocity));
+      //  panelsTelemetry.getTelemetry().addData("Velocity", robotBase.launcherSubsystem.getVelocity());
+  //      panelsTelemetry.getTelemetry().addData("PID Output Power", robotBase.launcherSubsystem.calculatePower(velocity));
         //panelsTelemetry.getTelemetry().addData("Left Servo Position: ", robotBase.turretSubsystem.turretServoL.getPosition());
         //panelsTelemetry.getTelemetry().addData("Right Servo Position: ", robotBase.turretSubsystem.turretServoR.getPosition());
       //  telemetry.addData("Turret Angle: ", robotBase.turretSubsystem.getTurretAngle(follower, TurretDynamicVelocityCommand.cellPoseScoring));
         //telemetry.addData("Turret Servo Position", robotBase.turretSubsystem.convertDegToServoPos(robotBase.turretSubsystem.getTurretAngle(follower, TurretDynamicVelocityCommand.cellPoseScoring)));
         telemetry.addData("X: ", follower.pose().x());
         telemetry.addData("Y: ", follower.pose().y());
-        telemetry.addData("Voltage", robotBase.expansionHubVoltageSensor.getVoltage());
+       // telemetry.addData("Voltage", robotBase.expansionHubVoltageSensor.getVoltage());
         telemetry.addData("Launch Velocity", robotBase.launcherSubsystem.getVelocity());
         telemetry.addData("Power", robotBase.launcherSubsystem.launcherMotor.getPower());
         telemetry.addData("Velocity variable", velocity);
@@ -195,6 +195,6 @@ public class BurgerToadTeleOp extends OpMode {
         telemetry.addData("Cell", zoneControl.getCell());
         telemetry.addData("Distance: ", follower.pose().distance(TurretDynamicVelocityCommand.launchPose));
         telemetry.addData("Loop Time", loopTime);
-        panelsTelemetry.getTelemetry().update();
+   //     panelsTelemetry.getTelemetry().update();
     }
 }
