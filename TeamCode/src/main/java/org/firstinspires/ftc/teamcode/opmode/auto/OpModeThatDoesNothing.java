@@ -8,6 +8,7 @@ import com.pedropathing.follower.Follower;
 import com.pedropathing.math.Pose;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
+import com.qualcomm.robotcore.hardware.HardwareMap;
 
 import org.firstinspires.ftc.teamcode.base.RobotBase;
 import org.firstinspires.ftc.teamcode.base.ZoneControl;
@@ -31,6 +32,7 @@ public class OpModeThatDoesNothing extends OpMode{
 
     @Override
     public void init() {
+        robotBase = new RobotBase(hardwareMap);
         chassisController = new GamepadEx(gamepad1);
         CommandScheduler.getInstance().reset();
         follower = Constants.create(hardwareMap);
