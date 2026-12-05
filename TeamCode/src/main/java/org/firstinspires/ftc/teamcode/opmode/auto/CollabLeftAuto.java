@@ -64,7 +64,7 @@ public class CollabLeftAuto extends OpMode {
 
         commandGroup = new SequentialCommandGroup(
 
-                //new WaitCommand(2000),
+                new WaitCommand(4000),
                 /*new TransferCommand(robotBase),*/
                 //new WaitCommand(16000),
                 new InstantCommand(() -> robotBase.intakeSubsystem.setPower(-1)),
