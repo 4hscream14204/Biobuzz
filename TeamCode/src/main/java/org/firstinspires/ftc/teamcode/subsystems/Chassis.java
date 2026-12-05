@@ -62,11 +62,11 @@ public class  Chassis {
         double lX = -m_gamepad.left_stick_x * Math.abs(m_gamepad.left_stick_x);
         double rX = -m_gamepad.right_stick_x * Math.abs(m_gamepad.right_stick_x);
         botHeading =  m_follower.pose().heading();
-        if (Math.abs(rX) > 0.05) {
+        if (Math.abs(m_gamepad.right_stick_x) > 0.05) {
             lastStickTime = timer.milliseconds();
         } else if (Math.abs(lastStickTime - timer.milliseconds()) < 500) {
             targetHeading = botHeading;
-        } else if ((Math.abs(lY) > 0.05) || (Math.abs(lY) >0.05)){
+        } else if ((Math.abs(m_gamepad.left_stick_y) > 0.05) || (Math.abs(m_gamepad.left_stick_x) >0.05)){
             double m_deviation = AngleUnit.normalizeRadians(botHeading - targetHeading);
             rX= driveHeadingControl.calculate(m_deviation);
         }
