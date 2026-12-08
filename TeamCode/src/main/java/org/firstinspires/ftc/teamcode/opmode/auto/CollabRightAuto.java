@@ -31,10 +31,10 @@ public class CollabRightAuto extends OpMode {
     Pose garden = posefactory.of(7.9,6,180);
     Pose launch = posefactory.of(54,14.6,180);
     Pose halfFlower = posefactory.of(23,46.5,180);
-    Pose flower = posefactory.of(13.9,46.7,180);
+    Pose flower = posefactory.of(13.6,46.7,180);
     Pose launch2 = posefactory.of(54,14.6,180);
-    Pose midPark = posefactory.of(26.4,60,180);
-    Pose park = posefactory.of(13, 91, 180);
+    Pose midPark = posefactory.of(26.4,60,270);
+    Pose park = posefactory.of(13, 91, 270);
     Follower follower;
     RobotBase robotBase;
     Path toGarden;
@@ -66,7 +66,7 @@ public class CollabRightAuto extends OpMode {
         frontFlower = line(launch, halfFlower).constant(halfFlower).with(Constants.foresightConfig.maxPathSpeed.at(1.0));
         toFlower = line(halfFlower, flower).constant(flower).with(Constants.foresightConfig.maxPathSpeed.at(0.2));
         toLaunchTwo = line(flower, launch2).constant(flower).with(Constants.foresightConfig.maxPathSpeed.at(1.0));
-        toPark = line(launch2,midPark).constant(midPark).with(Constants.foresightConfig.maxPathSpeed.at(1.0));
+        toPark = line(launch2,midPark).linear( launch2,midPark).with(Constants.foresightConfig.maxPathSpeed.at(1.0));
         atPark = line(midPark,park).constant(park);
 
         zoneControl.updateRobotZone();
@@ -77,25 +77,26 @@ public class CollabRightAuto extends OpMode {
         commandGroup = new SequentialCommandGroup(
 
                 new WaitCommand(2000),
-              //  new TransferCommand(robotBase),
-            //    new InstantCommand(() -> robotBase.intakeSubsystem.setPower(-1)),
+                //new TransferCommand(robotBase),
+                new InstantCommand(() -> robotBase.intakeSubsystem.setPower(-1)),
                 new FollowPathCommand(follower, toGarden),
                 new FollowPathCommand(follower, gardenBrake),
                 new FollowPathCommand(follower, toLaunch),
-              //  new WaitCommand(1500),
+                new WaitCommand(1500),
                // new TransferCommand(robotBase),
                 new FollowPathCommand(follower, frontFlower),
                 new InstantCommand(()->robotBase.deployableRampSubsystem.deploy()),
                 new WaitCommand(500),
-                new FollowPathCommand(follower, toFlower)
-                /*new FollowPathCommand(follower, toLaunchTwo),
+                new FollowPathCommand(follower, toFlower),
+                new WaitCommand(500),
+                new FollowPathCommand(follower, toLaunchTwo),
                 new WaitCommand(500),
                // new TransferCommand(robotBase),
                 new FollowPathCommand(follower, toPark),
                 new FollowPathCommand(follower, atPark),
                 new InstantCommand(() -> robotBase.intakeSubsystem.setPower(0)),
                 new InstantCommand(() -> CommandScheduler.getInstance().cancel(turretCommand)),
-                new InstantCommand(() -> robotBase.launcherSubsystem.setPower(0))*/
+                new InstantCommand(() -> robotBase.launcherSubsystem.setPower(0))
 
 
                 /*  new WaitCommand(3000),
