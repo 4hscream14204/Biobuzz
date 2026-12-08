@@ -30,7 +30,7 @@ public class CollabRightAuto extends OpMode {
     Pose preGarden = posefactory.of(23.4,6,180);
     Pose garden = posefactory.of(7.9,6,180);
     Pose launch = posefactory.of(54,14.6,180);
-    Pose halfFlower = posefactory.of(20.1,46.5,180);
+    Pose halfFlower = posefactory.of(23,46.5,180);
     Pose flower = posefactory.of(13.9,46.7,180);
     Pose launch2 = posefactory.of(54,14.6,180);
     Pose midPark = posefactory.of(26.4,60,180);
@@ -86,6 +86,7 @@ public class CollabRightAuto extends OpMode {
                // new TransferCommand(robotBase),
                 new FollowPathCommand(follower, frontFlower),
                 new InstantCommand(()->robotBase.deployableRampSubsystem.deploy()),
+                new WaitCommand(500),
                 new FollowPathCommand(follower, toFlower)
                 /*new FollowPathCommand(follower, toLaunchTwo),
                 new WaitCommand(500),
