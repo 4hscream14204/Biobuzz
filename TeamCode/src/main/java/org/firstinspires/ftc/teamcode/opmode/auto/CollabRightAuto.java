@@ -31,10 +31,10 @@ public class CollabRightAuto extends OpMode {
     Pose garden = posefactory.of(7.9,6,180);
     Pose launch = posefactory.of(54,14.6,180);
     Pose halfFlower = posefactory.of(23,46.5,180);
-    Pose flower = posefactory.of(13.6,46.7,180);
+    Pose flower = posefactory.of(13.8,46.7,180);
     Pose launch2 = posefactory.of(54,14.6,180);
     Pose midPark = posefactory.of(26.4,60,270);
-    Pose park = posefactory.of(13, 91, 270);
+    Pose park = posefactory.of(15, 91, 270);
     Follower follower;
     RobotBase robotBase;
     Path toGarden;
@@ -77,22 +77,23 @@ public class CollabRightAuto extends OpMode {
         commandGroup = new SequentialCommandGroup(
 
                 new WaitCommand(2000),
-                //new TransferCommand(robotBase),
+                new TransferCommand(robotBase),
                 new InstantCommand(() -> robotBase.intakeSubsystem.setPower(-1)),
                 new FollowPathCommand(follower, toGarden),
                 new FollowPathCommand(follower, gardenBrake),
                 new FollowPathCommand(follower, toLaunch),
                 new WaitCommand(1500),
-               // new TransferCommand(robotBase),
+                new TransferCommand(robotBase),
                 new FollowPathCommand(follower, frontFlower),
                 new InstantCommand(()->robotBase.deployableRampSubsystem.deploy()),
+                new InstantCommand(() -> robotBase.intakeSubsystem.setPower(-1)),
                 new WaitCommand(500),
                 new FollowPathCommand(follower, toFlower),
-                new WaitCommand(500),
+                new WaitCommand(1000),
                 new FollowPathCommand(follower, toLaunchTwo),
-                new WaitCommand(500),
-               // new TransferCommand(robotBase),
-                new FollowPathCommand(follower, toPark),
+                new WaitCommand(15000),
+                new TransferCommand(robotBase),
+                //new FollowPathCommand(follower, toPark),
                 new FollowPathCommand(follower, atPark),
                 new InstantCommand(() -> robotBase.intakeSubsystem.setPower(0)),
                 new InstantCommand(() -> CommandScheduler.getInstance().cancel(turretCommand)),
