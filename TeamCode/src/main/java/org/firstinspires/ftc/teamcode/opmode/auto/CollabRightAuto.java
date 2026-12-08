@@ -29,10 +29,10 @@ public class CollabRightAuto extends OpMode {
     Pose start = posefactory.of(37.0, 6.1, 180);
     Pose preGarden = posefactory.of(23.4,6,180);
     Pose garden = posefactory.of(7.9,6,180);
-    Pose launch = posefactory.of(57.4,14.6,180);
+    Pose launch = posefactory.of(54,14.6,180);
     Pose halfFlower = posefactory.of(20.1,46.5,180);
     Pose flower = posefactory.of(13.9,46.7,180);
-    Pose launch2 = posefactory.of(57.4,14.6,180);
+    Pose launch2 = posefactory.of(54,14.6,180);
     Pose midPark = posefactory.of(26.4,60,180);
     Pose park = posefactory.of(13, 91, 180);
     Follower follower;
