@@ -81,8 +81,8 @@ public class CollabRightAuto extends OpMode {
             //    new InstantCommand(() -> robotBase.intakeSubsystem.setPower(-1)),
                 new FollowPathCommand(follower, toGarden),
                 new FollowPathCommand(follower, gardenBrake),
-                new FollowPathCommand(follower, toLaunch),
-                new WaitCommand(1500),
+                new FollowPathCommand(follower, toLaunch)//,
+              /*  new WaitCommand(1500),
                // new TransferCommand(robotBase),
                 new FollowPathCommand(follower, frontFlower),
                 new FollowPathCommand(follower, toFlower),
@@ -93,7 +93,7 @@ public class CollabRightAuto extends OpMode {
                 new FollowPathCommand(follower, atPark),
                 new InstantCommand(() -> robotBase.intakeSubsystem.setPower(0)),
                 new InstantCommand(() -> CommandScheduler.getInstance().cancel(turretCommand)),
-                new InstantCommand(() -> robotBase.launcherSubsystem.setPower(0))
+                new InstantCommand(() -> robotBase.launcherSubsystem.setPower(0))*/
 
 
                 /*  new WaitCommand(3000),
