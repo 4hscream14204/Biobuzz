@@ -85,6 +85,7 @@ public class CollabRightAuto extends OpMode {
               //  new WaitCommand(1500),
                // new TransferCommand(robotBase),
                 new FollowPathCommand(follower, frontFlower),
+                new InstantCommand(()->robotBase.deployableRampSubsystem.deploy()),
                 new FollowPathCommand(follower, toFlower)
                 /*new FollowPathCommand(follower, toLaunchTwo),
                 new WaitCommand(500),
