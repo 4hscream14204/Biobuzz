@@ -198,11 +198,11 @@ public class BurgerToadTeleOp extends OpMode {
         telemetry.addData("Y: ", follower.pose().y());
        // telemetry.addData("Voltage", robotBase.expansionHubVoltageSensor.getVoltage());
         telemetry.addData("Launch Velocity", robotBase.launcherSubsystem.getVelocity());
-        telemetry.addData("Power", robotBase.launcherSubsystem.launcherMotor.getPower());
-        telemetry.addData("Velocity variable", velocity);
+        //telemetry.addData("Power", robotBase.launcherSubsystem.launcherMotor.getPower());
+        //telemetry.addData("Velocity variable", velocity);
         telemetry.addData("Heading", Math.toDegrees(follower.pose().heading()));
         telemetry.addData("Cell", zoneControl.getCell());
-        telemetry.addData("Distance: ", follower.pose().distance(TurretDynamicVelocityCommand.launchPose));
+        telemetry.addData("Distance: ", follower.pose().distance(zoneControl.getCellPose()));
         telemetry.addData("Loop Time", loopTime);
    //     panelsTelemetry.getTelemetry().update();
     }
