@@ -93,7 +93,7 @@ public class SoloAutoAround extends OpMode {
 
         commandGroup = new SequentialCommandGroup(
 
-                new WaitCommand(2500),
+                new WaitCommand(2000),
                 new TransferCommand(robotBase),
                 new InstantCommand(() -> robotBase.intakeSubsystem.setPower(-1)),
                 new FollowPathCommand(follower, toGarden),
@@ -102,7 +102,7 @@ public class SoloAutoAround extends OpMode {
                 new FollowPathCommand(follower, toFlower1),
           //      new WaitCommand(2000),
                 new InstantCommand(()->robotBase.deployableRampSubsystem.deploy()),
-                new WaitCommand(2000),
+                new WaitCommand(1500),
                 new TransferCommand(robotBase),
                new InstantCommand(() -> robotBase.intakeSubsystem.setPower(-1)),
                 new FollowPathCommand(follower, atFlower1),
@@ -121,11 +121,11 @@ public class SoloAutoAround extends OpMode {
                 new FollowPathCommand(follower, Flower2),
               //  new WaitCommand(2000),
               //  new FollowPathCommand(follower,editFlower2),
-                new WaitCommand(2000),
+                new WaitCommand(1500),
                 new FollowPathCommand(follower, shooting2),
                 new InstantCommand(()->robotBase.deployableRampSubsystem.undeploy()),
                 new TransferCommand(robotBase),
-                new WaitCommand(2000),
+                new WaitCommand(1500),
                 new InstantCommand(() -> robotBase.intakeSubsystem.setPower(-1)),
                 new FollowPathCommand(follower,park),
                 new InstantCommand(() -> robotBase.intakeSubsystem.setPower(0)),
