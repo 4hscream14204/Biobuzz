@@ -1,5 +1,6 @@
 package org.firstinspires.ftc.teamcode.opmode.auto;
 
+import static com.pedropathing.api.Paths.curve;
 import static com.pedropathing.api.Paths.line;
 
 import com.pedropathing.api.PoseFactory;
@@ -30,17 +31,18 @@ public class SoloAutoAround extends OpMode {
     Pose start = posefactory.of(37.0, 6.1, 180);
     Pose preGarden = posefactory.of(23.4,6,180);
     Pose garden = posefactory.of(7.9,6,180);
-    Pose firstFlower = posefactory.of(46,120,90);
-    Pose intakeFlower1 = posefactory.of(46,124,90);
-     Pose editFlower1 = posefactory.of(49,124,90);
+    Pose firstFlower = posefactory.of(46,117.5,90);
+    Pose controlPoint = posefactory.of(34,109,90);
+    Pose intakeFlower1 = posefactory.of(46,124.8,90);
+     Pose editFlower1 = posefactory.of(49,124.9,90);
     Pose travelToFlower2 = posefactory.of(24,84,180);
-    Pose atFlower2 = posefactory.of(18,48,180);
-    Pose intakeFlower2 = posefactory.of(14,48,180);
-    Pose fixFlower2 =posefactory.of(14,51,180);
+    Pose atFlower2 = posefactory.of(20,48,180);
+    Pose intakeFlower2 = posefactory.of(13,48,180);
+  //  Pose fixFlower2 =posefactory.of(13,49,180);
     Pose shoot2 = posefactory.of(46,120,180);
 
   // find pose for reverse from flower 2  Pose midPark = posefactory.of(26.4,60,180);
-    Pose parking = posefactory.of(11, 117, 90);
+    Pose parking = posefactory.of(17, 91, 90);
 
     Follower follower;
     RobotBase robotBase;
@@ -74,14 +76,14 @@ public class SoloAutoAround extends OpMode {
         follower.setPose(start);
         toGarden = line(start, preGarden).constant(start).with(Constants.foresightConfig.maxPathSpeed.at(0.8));
         gardenBrake = line(preGarden, garden).constant(garden).with(Constants.foresightConfig.maxPathSpeed.at(0.2));
-        toFlower1 = line(garden,firstFlower).linear(garden,firstFlower).with(Constants.foresightConfig.maxPathSpeed.at(1.0));
+        toFlower1 = curve(garden,controlPoint,firstFlower).linear(garden,firstFlower).with(Constants.foresightConfig.maxPathSpeed.at(1.0));
         atFlower1 = line(firstFlower,intakeFlower1).constant(intakeFlower1).with(Constants.foresightConfig.maxPathSpeed.at(0.2));
         fixFlower = line(intakeFlower1,editFlower1).constant(intakeFlower1);
         toFlower2 = line(editFlower1, travelToFlower2).linear(editFlower1,travelToFlower2);
         midFlower2 = line(travelToFlower2, atFlower2).linear(travelToFlower2,atFlower2);
         Flower2 = line(atFlower2, intakeFlower2).constant(intakeFlower2).with(Constants.foresightConfig.maxPathSpeed.at(0.2));
-        editFlower2 = line(intakeFlower2,fixFlower2).constant(intakeFlower2).with(Constants.foresightConfig.maxPathSpeed.at(2.0));
-        shooting2 = line(fixFlower2,shoot2).linear(intakeFlower2,shoot2).with(Constants.foresightConfig.maxPathSpeed.at(1.0));
+     //   editFlower2 = line(intakeFlower2,fixFlower2).constant(intakeFlower2).with(Constants.foresightConfig.maxPathSpeed.at(2.0));
+        shooting2 = line(intakeFlower2,shoot2).linear(intakeFlower2,shoot2).with(Constants.foresightConfig.maxPathSpeed.at(1.0));
         park = line(shoot2,parking).linear(shoot2,parking);
 
         zoneControl.updateRobotZone();
@@ -91,7 +93,7 @@ public class SoloAutoAround extends OpMode {
 
         commandGroup = new SequentialCommandGroup(
 
-                new WaitCommand(2000),
+                new WaitCommand(2500),
                 new TransferCommand(robotBase),
                 new InstantCommand(() -> robotBase.intakeSubsystem.setPower(-1)),
                 new FollowPathCommand(follower, toGarden),
@@ -104,7 +106,9 @@ public class SoloAutoAround extends OpMode {
                 new TransferCommand(robotBase),
                new InstantCommand(() -> robotBase.intakeSubsystem.setPower(-1)),
                 new FollowPathCommand(follower, atFlower1),
-                new WaitCommand(2000),
+                new WaitCommand(1000),
+                new FollowPathCommand(follower,fixFlower),
+                new WaitCommand(1000),
                 new TransferCommand(robotBase),
                 new InstantCommand(() -> robotBase.intakeSubsystem.setPower(-1)),
                 new InstantCommand(()->robotBase.deployableRampSubsystem.undeploy()),
@@ -113,13 +117,15 @@ public class SoloAutoAround extends OpMode {
                 new FollowPathCommand(follower, midFlower2),
                 new InstantCommand(()->robotBase.deployableRampSubsystem.deploy()),
                 new InstantCommand(() -> robotBase.intakeSubsystem.setPower(-1)),
+                new WaitCommand(800),
                 new FollowPathCommand(follower, Flower2),
-                new WaitCommand(2000),
-                new FollowPathCommand(follower,editFlower2),
+              //  new WaitCommand(2000),
+              //  new FollowPathCommand(follower,editFlower2),
                 new WaitCommand(2000),
                 new FollowPathCommand(follower, shooting2),
                 new InstantCommand(()->robotBase.deployableRampSubsystem.undeploy()),
                 new TransferCommand(robotBase),
+                new WaitCommand(2000),
                 new InstantCommand(() -> robotBase.intakeSubsystem.setPower(-1)),
                 new FollowPathCommand(follower,park),
                 new InstantCommand(() -> robotBase.intakeSubsystem.setPower(0)),
