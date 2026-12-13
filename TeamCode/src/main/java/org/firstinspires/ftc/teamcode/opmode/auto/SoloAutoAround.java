@@ -42,7 +42,7 @@ public class SoloAutoAround extends OpMode {
     Pose shoot2 = posefactory.of(46,120,180);
 
   // find pose for reverse from flower 2  Pose midPark = posefactory.of(26.4,60,180);
-    Pose parking = posefactory.of(17, 91, 90);
+    Pose parking = posefactory.of(15, 91, 90);
 
     Follower follower;
     RobotBase robotBase;
